@@ -47,6 +47,9 @@ final class GuideTests: XCTestCase {
         XCTAssertEqual(pond.troutNote(now: day(2026, 12, 30)), "Trout stocked Dec 29")
         XCTAssertEqual(pond.troutNote(now: day(2027, 1, 20)), "Trout due Jan 27")
         XCTAssertNil(pond.troutNote(now: day(2027, 6, 1)))
+        XCTAssertEqual(pond.troutSummary(now: day(2026, 12, 20)), "Next Dec 29.")
+        XCTAssertEqual(pond.troutSummary(now: day(2027, 1, 5)), "Stocked Dec 29. Next Jan 27.")
+        XCTAssertEqual(pond.troutSummary(now: day(2027, 2, 5)), "Stocked Jan 27. Done for this season.")
     }
 
     func testSearchMatchesMoreThanTheName() throws {

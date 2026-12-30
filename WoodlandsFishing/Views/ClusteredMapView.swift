@@ -47,7 +47,7 @@ struct ClusteredMapView: UIViewRepresentable {
     func updateUIView(_ mapView: MKMapView, context: Context) {
         // Skip untouched updates so pins do not blink; otherwise replace them all, which is fast
         // at this size and also refreshes the favorite glyph.
-        let key = spots.map { "\($0.id)\($0.latitude)\($0.longitude)\(favoriteIDs.contains($0.id))" }
+        let key = spots.map { $0.hashValue ^ (favoriteIDs.contains($0.id) ? 1 : 0) }
         guard key != context.coordinator.shownKey else { return }
         context.coordinator.shownKey = key
         let oldAnnotations = mapView.annotations.compactMap { $0 as? SpotAnnotation }
@@ -58,10 +58,13 @@ struct ClusteredMapView: UIViewRepresentable {
         }
         mapView.addAnnotations(newAnnotations)
 
-        // First load: frame to fit everything. After that, leave the user's
-        // chosen viewport alone so adding/removing favorites doesn't reframe.
-        if !context.coordinator.didFitInitial && !spots.isEmpty {
-            mapView.showAnnotations(newAnnotations, animated: false)
+        // First load: open on The Woodlands itself. Framing every spot (Lake Conroe to Cypress) put
+        // most of them in one cluster. After that the viewport belongs to the user.
+        if !context.coordinator.didFitInitial {
+            mapView.setRegion(MKCoordinateRegion(
+                center: CLLocationCoordinate2D(latitude: 30.165, longitude: -95.505),
+                span: MKCoordinateSpan(latitudeDelta: 0.13, longitudeDelta: 0.13)
+            ), animated: false)
             context.coordinator.didFitInitial = true
         }
     }
@@ -71,7 +74,7 @@ struct ClusteredMapView: UIViewRepresentable {
     final class Coordinator: NSObject, MKMapViewDelegate {
         let parent: ClusteredMapView
         var didFitInitial = false
-        var shownKey: [String] = []
+        var shownKey: [Int] = []
         init(_ parent: ClusteredMapView) { self.parent = parent }
 
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {

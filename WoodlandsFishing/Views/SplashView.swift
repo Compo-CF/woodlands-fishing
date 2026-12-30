@@ -38,10 +38,12 @@ struct SplashView: View {
                         .scaleEffect(discScale)
                         .opacity(discOpacity)
 
-                    // Bass silhouette (fades in + small left-to-center drift)
-                    BassSilhouette()
-                        .fill(Color.fgDeepLake)
-                        .frame(width: 184, height: 92)
+                    // Fish (fades in + small left-to-center drift)
+                    Image(systemName: "fish.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(Color.fgOnAmber)
+                        .frame(width: 130)
                         .offset(x: fishOffsetX)
                         .opacity(fishOpacity)
                 }
@@ -104,50 +106,6 @@ struct SplashView: View {
         withAnimation(.easeOut(duration: 0.6).delay(0.75)) {
             rippleOpacity = 1
         }
-    }
-}
-
-/// Minimal field-guide bass silhouette, facing left. ~25-point outline — not
-/// anatomically correct, just enough to read as "largemouth bass" at a glance.
-struct BassSilhouette: Shape {
-    func path(in rect: CGRect) -> Path {
-        var p = Path()
-        let w = rect.width
-        let h = rect.height
-        let cy = rect.midY
-
-        let noseX = rect.minX
-        let tailBaseX = rect.maxX - w * 0.15
-        let tailTipX = rect.maxX
-
-        p.move(to: CGPoint(x: noseX, y: cy))
-        p.addLine(to: CGPoint(x: noseX + w * 0.04, y: cy - h * 0.22))
-        p.addLine(to: CGPoint(x: noseX + w * 0.14, y: cy - h * 0.38))
-        p.addLine(to: CGPoint(x: noseX + w * 0.30, y: cy - h * 0.48))
-        p.addLine(to: CGPoint(x: noseX + w * 0.40, y: cy - h * 0.50))
-        p.addLine(to: CGPoint(x: noseX + w * 0.43, y: cy - h * 0.88))
-        p.addLine(to: CGPoint(x: noseX + w * 0.46, y: cy - h * 0.55))
-        p.addLine(to: CGPoint(x: noseX + w * 0.49, y: cy - h * 0.88))
-        p.addLine(to: CGPoint(x: noseX + w * 0.52, y: cy - h * 0.55))
-        p.addLine(to: CGPoint(x: noseX + w * 0.55, y: cy - h * 0.88))
-        p.addLine(to: CGPoint(x: noseX + w * 0.58, y: cy - h * 0.55))
-        p.addLine(to: CGPoint(x: noseX + w * 0.68, y: cy - h * 0.62))
-        p.addLine(to: CGPoint(x: noseX + w * 0.78, y: cy - h * 0.48))
-        p.addLine(to: CGPoint(x: tailBaseX, y: cy - h * 0.30))
-        p.addLine(to: CGPoint(x: tailTipX, y: cy - h * 0.50))
-        p.addLine(to: CGPoint(x: tailBaseX + w * 0.04, y: cy))
-        p.addLine(to: CGPoint(x: tailTipX, y: cy + h * 0.50))
-        p.addLine(to: CGPoint(x: tailBaseX, y: cy + h * 0.30))
-        p.addLine(to: CGPoint(x: noseX + w * 0.78, y: cy + h * 0.48))
-        p.addLine(to: CGPoint(x: noseX + w * 0.60, y: cy + h * 0.55))
-        p.addLine(to: CGPoint(x: noseX + w * 0.50, y: cy + h * 0.65))
-        p.addLine(to: CGPoint(x: noseX + w * 0.40, y: cy + h * 0.50))
-        p.addLine(to: CGPoint(x: noseX + w * 0.22, y: cy + h * 0.52))
-        p.addLine(to: CGPoint(x: noseX + w * 0.10, y: cy + h * 0.35))
-        p.addLine(to: CGPoint(x: noseX + w * 0.04, y: cy + h * 0.22))
-        p.closeSubpath()
-
-        return p
     }
 }
 

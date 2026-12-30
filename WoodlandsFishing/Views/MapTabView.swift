@@ -19,6 +19,7 @@ struct MapTabView: View {
                 selectedSpot: $selectedSpot
             )
             .ignoresSafeArea(edges: .horizontal)
+            .background(Color.fgBone.ignoresSafeArea())
             .overlay {
                 if spots.isEmpty {
                     Text("No spots match these filters.")

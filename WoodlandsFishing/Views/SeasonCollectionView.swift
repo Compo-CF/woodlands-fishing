@@ -76,7 +76,7 @@ struct SeasonCollectionView: View {
     }
 
     private func rowNote(_ spot: FishingSpot) -> String {
-        if season.collection == "trout" { return spot.troutNote() ?? "Done for this season" }
+        if season.collection == "trout" { return spot.troutSummary() }
         return "\(spot.access.displayName) · \(spot.boatAccess.displayName)"
     }
 

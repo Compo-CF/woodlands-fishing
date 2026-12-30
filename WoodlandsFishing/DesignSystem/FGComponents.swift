@@ -180,16 +180,18 @@ struct FGHairline: View {
 }
 
 // MARK: - FGAppMark
-// Amber disc + bass, the same mark as the splash and the app icon.
+// Amber disc + fish, the same mark as the splash.
 struct FGAppMark: View {
     let size: CGFloat
 
     var body: some View {
         ZStack {
             Circle().fill(Color.fgAmber)
-            BassSilhouette()
-                .fill(Color.fgOnAmber)
-                .frame(width: size * 0.78, height: size * 0.39)
+            Image(systemName: "fish.fill")
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Color.fgOnAmber)
+                .frame(width: size * 0.62)
         }
         .frame(width: size, height: size)
         .overlay(Circle().stroke(Color.fgInk.opacity(0.85), lineWidth: FG.stroke.medium))

@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generate Xcode project and boot a 6.9 inch simulator
         run: |
+          sudo systemsetup -settimezone America/Chicago || true   # where the spots are
           xcodebuild -version
           command -v xcodegen >/dev/null || brew install xcodegen
           xcodegen generate
@@ -47,15 +48,15 @@ jobs:
           mkdir -p shots
           xcrun simctl bootstatus "$UDID"
           xcrun simctl install "$UDID" dd/Build/Products/Debug-iphonesimulator/WoodlandsFishing.app
-          xcrun simctl status_bar "$UDID" override --time 7:12 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          xcrun simctl status_bar "$UDID" override --time "$(date +%-I:%M)" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           xcrun simctl privacy "$UDID" grant location "$ID"
-          xcrun simctl location "$UDID" set 30.1689,-95.4800
           xcrun simctl ui "$UDID" appearance ${{ matrix.task }}
           xcrun simctl launch "$UDID" "$ID" -shot map; sleep 20   # warm up map tiles
           for s in map spots detail trout permits welcome tips; do
             xcrun simctl terminate "$UDID" "$ID" 2>/dev/null || true
             xcrun simctl launch "$UDID" "$ID" -shot $s
-            sleep 12
+            sleep 3; xcrun simctl location "$UDID" set 30.1689,-95.4800
+            sleep 10
             xcrun simctl io "$UDID" screenshot "shots/$s-${{ matrix.task }}.png"
           done
       - uses: actions/upload-artifact@v4

@@ -110,7 +110,8 @@ struct SpotDetailView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
             .padding(.bottom, FG.space.xxxl)
         }
-        .frame(height: 220)
+        .environment(\.colorScheme, .light)   // a sunset is a sunset in dark mode too
+        .frame(height: 180)
         .clipShape(RoundedRectangle(cornerRadius: FG.radius.lg, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: FG.radius.lg, style: .continuous)

@@ -71,6 +71,14 @@ struct FishingSpot: Identifiable, Codable, Hashable {
         return nil
     }
 
+    /// Last and next stocking together: "Stocked Dec 22. Next Jan 8."
+    func troutSummary(now: Date = .now) -> String {
+        let style = Date.FormatStyle().month(.abbreviated).day()
+        let last = lastTroutDate(before: now).map { "Stocked \($0.formatted(style))." }
+        let next = nextTroutDate(after: now).map { "Next \($0.formatted(style))." }
+        return [last, next ?? "Done for this season."].compactMap { $0 }.joined(separator: " ")
+    }
+
     /// Every word must match somewhere: name, manager (village), description, parking notes or species.
     func matches(search: String) -> Bool {
         let words = search.split(whereSeparator: \.isWhitespace)
