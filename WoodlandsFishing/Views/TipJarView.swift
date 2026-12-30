@@ -2,9 +2,7 @@ import SwiftUI
 import StoreKit
 
 /// In-app tip jar. Presents the three consumable tip products from
-/// TipJarStore and drives the purchase flow. Complements — does not replace —
-/// the external Ko-fi link in the About sheet; users choose whichever feels
-/// right.
+/// TipJarStore and drives the purchase flow.
 struct TipJarView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var store = TipJarStore()
@@ -27,6 +25,7 @@ struct TipJarView: View {
                 .padding(.vertical, 24)
                 .padding(.horizontal)
             }
+            .background(Color.fgBone.ignoresSafeArea())
             .navigationTitle("Tip Jar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -42,23 +41,13 @@ struct TipJarView: View {
 
     private var header: some View {
         VStack(spacing: 10) {
-            Image(systemName: "cup.and.saucer.fill")
-                .font(.system(size: 40, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 84, height: 84)
-                .background(
-                    LinearGradient(
-                        colors: [Color(red: 0.92, green: 0.55, blue: 0.25),
-                                 Color(red: 0.75, green: 0.35, blue: 0.15)],
-                        startPoint: .top, endPoint: .bottom
-                    ),
-                    in: .rect(cornerRadius: 20)
-                )
-            Text("Support the developer")
-                .font(.title3.weight(.semibold))
-            Text("If The Woodlands Fishing Guide has been useful, a small tip helps keep it updated, ad-light, and growing.")
+            FGAppMark(size: 84)
+            Text("Support the guide")
+                .font(.fgDisplayMd)
+                .foregroundStyle(Color.fgInk)
+            Text("If the guide has helped you find a place to fish, a small tip helps pay for keeping it up to date.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.fgSlate)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
         }
@@ -75,23 +64,23 @@ struct TipJarView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(product.displayName)
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(Color.fgInk)
                             Text(product.description)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.fgSlate)
                                 .lineLimit(2)
                                 .multilineTextAlignment(.leading)
                         }
                         Spacer()
                         Text(product.displayPrice)
                             .font(.headline)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.fgOnAmber)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 6)
-                            .background(Color.accentColor, in: .capsule)
+                            .background(Color.fgAmber, in: .capsule)
                     }
                     .padding(14)
-                    .background(Color.secondary.opacity(0.10), in: .rect(cornerRadius: 12))
+                    .background(Color.fgKraft, in: .rect(cornerRadius: FG.radius.md))
                 }
                 .buttonStyle(.plain)
                 .disabled(store.isPurchasing)
@@ -105,7 +94,7 @@ struct TipJarView: View {
                 .font(.subheadline.weight(.medium))
             Text("Check your connection or try again in a moment.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.fgSlate)
                 .multilineTextAlignment(.center)
         }
         .padding(.vertical, 20)
@@ -115,24 +104,24 @@ struct TipJarView: View {
         HStack(spacing: 12) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.title2)
-                .foregroundStyle(.green)
+                .foregroundStyle(Color.fgPine)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Thanks for the tip!")
                     .font(.subheadline.weight(.semibold))
-                Text("It really does help keep this thing going.")
+                Text("It helps keep the guide going.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.fgSlate)
             }
             Spacer()
         }
         .padding(14)
-        .background(Color.green.opacity(0.12), in: .rect(cornerRadius: 12))
+        .background(Color.fgKraft, in: .rect(cornerRadius: FG.radius.md))
     }
 
     private var footer: some View {
-        Text("Tips are one-time purchases handled by Apple. They don't unlock any features — the whole app stays free.")
+        Text("Tips are one-time purchases handled by Apple. They don't unlock anything. The whole app stays free.")
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.fgSlate)
             .multilineTextAlignment(.center)
             .padding(.horizontal, 8)
     }

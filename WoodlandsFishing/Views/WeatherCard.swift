@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// Field Guide weather card. Big serif temperature, condition line, 2x2 mono
-/// data grid for pressure/wind/sunrise/sunset. Hides itself silently on
-/// network failure — a fishing app doesn't need to shout about missing data.
+/// data grid for pressure/wind/sunrise/sunset. Says so
+/// plainly when conditions cannot be loaded.
 struct WeatherCard: View {
     let latitude: Double
     let longitude: Double
@@ -17,7 +17,11 @@ struct WeatherCard: View {
             if let snapshot, let fetchedAt {
                 loaded(snapshot, fetchedAt: fetchedAt)
             } else if didFail {
-                EmptyView()
+                Text("Conditions are not available right now. Pull down to try again.")
+                    .font(.fgBodySm)
+                    .foregroundStyle(Color.fgSlate)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fgCard(fill: .fgKraft)
             } else {
                 placeholder
             }
@@ -46,14 +50,14 @@ struct WeatherCard: View {
                             .font(.fgSerifItalic)
                             .foregroundStyle(Color.fgSlate)
                     }
-                    Text(snap.conditionLabel)
+                    Text(snap.condition)
                         .font(.fgSerifItalic)
                         .foregroundStyle(Color.fgSlate)
                 }
                 Spacer()
                 Image(systemName: snap.conditionSymbol)
                     .font(.system(size: 36, weight: .regular))
-                    .foregroundStyle(iconColor(for: snap.weatherCode))
+                    .foregroundStyle(iconColor(snap))
                     .accessibilityHidden(true)
             }
 
@@ -61,14 +65,12 @@ struct WeatherCard: View {
 
             // 2x2 mono data grid
             HStack(alignment: .top, spacing: FG.space.xl) {
-                FGDataRow(
-                    label: "Pressure",
-                    value: String(format: "%.2f", snap.pressureInHg),
-                    monoValue: true
-                )
+                if let pressure = snap.pressureInHg {
+                    FGDataRow(label: "Pressure", value: String(format: "%.2f", pressure), monoValue: true)
+                }
                 FGDataRow(
                     label: "Wind",
-                    value: "\(Int(snap.windMph.rounded())) \(snap.windCardinal)",
+                    value: "\(snap.windMph) \(snap.windCardinal)",
                     monoValue: true
                 )
                 if let sunrise = snap.sunrise {
@@ -87,7 +89,7 @@ struct WeatherCard: View {
                 }
             }
 
-            Text("Updated \(fetchedAt.formatted(date: .omitted, time: .shortened))")
+            Text("National Weather Service · Updated \(fetchedAt.formatted(date: .omitted, time: .shortened))")
                 .font(.fgMicro)
                 .foregroundStyle(Color.fgSlate)
                 .accessibilityElement(children: .combine)
@@ -108,13 +110,12 @@ struct WeatherCard: View {
         .fgCard(fill: .fgKraft)
     }
 
-    private func iconColor(for code: Int) -> Color {
-        switch code {
-        case 0, 1, 2: .fgAmber         // clear/mainly clear
-        case 3, 45, 48: .fgSlate        // overcast/fog
-        case 51...86: .fgDeepLake       // precipitation
-        case 95, 96, 99: .fgRust        // thunderstorm
-        default: .fgSlate
+    private func iconColor(_ snap: WeatherService.Snapshot) -> Color {
+        switch snap.conditionSymbol {
+        case "cloud.bolt.rain.fill": .fgRust
+        case "cloud.rain.fill", "cloud.sleet.fill", "cloud.snow.fill": .fgDeepLake
+        case "cloud.fill", "cloud.fog.fill": .fgSlate
+        default: .fgAmber
         }
     }
 }

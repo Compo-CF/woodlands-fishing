@@ -15,19 +15,18 @@ enum AccessType: String, Codable, CaseIterable {
         switch self {
         case .publicOpen: "Public"
         case .publicLimited: "Public (limited)"
-        case .privateContact: "Private — contact owner"
-        case .privateNoAccess: "Private — no access"
+        case .privateContact: "Private, ask first"
+        case .privateNoAccess: "Private, no access"
         }
     }
 
-    // Legacy color map kept for ClusteredMapView; v2.0 views use the FG
-    // palette (see SpotDetailView.fgPinColor).
+    /// One color per access type everywhere: map pins, list, detail and legend.
     var pinColor: Color {
         switch self {
-        case .publicOpen: .green
-        case .publicLimited: .yellow
-        case .privateContact: .gray
-        case .privateNoAccess: .red
+        case .publicOpen: .fgPine
+        case .publicLimited: .fgAmber
+        case .privateContact: .fgSlate
+        case .privateNoAccess: .fgRust
         }
     }
 }

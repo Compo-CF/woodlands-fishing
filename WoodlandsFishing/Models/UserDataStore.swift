@@ -96,6 +96,19 @@ final class UserDataStore {
         defaults.set(kofiPromptLastShown, forKey: kofiLastShownKey)
     }
 
+    // MARK: - App Store rating
+
+    /// Ask once per app version, on a later launch, after the guide has actually been used. No
+    /// "do you like it?" question first (App Review 5.6.3); iOS decides whether to show the sheet.
+    func shouldAskForRating(version: String) -> Bool {
+        appLaunches >= 3 && recentlyViewedSpotIDs.count >= 4
+            && defaults.string(forKey: "ratingAskedVersion.v1") != version
+    }
+
+    func markRatingAsked(version: String) {
+        defaults.set(version, forKey: "ratingAskedVersion.v1")
+    }
+
     // MARK: - Recently viewed spots
 
     /// Record that the user just opened a spot. Moves the ID to the front of

@@ -20,6 +20,9 @@ struct Season: Codable, Identifiable, Hashable {
     let icon: String        // SF Symbol for the banner
     let tips: [Tip]
     let footnote: String?
+    /// "trout" picks spots on the TPWD stocking schedule instead of by species. Optional; versions
+    /// before 2.4 ignore it and hide the season, because its species list is empty.
+    let collection: String?
 
     private static func mmdd(_ s: String) -> Int {
         let p = s.split(separator: "-").compactMap { Int($0) }
@@ -34,6 +37,16 @@ struct Season: Codable, Identifiable, Hashable {
     }
 
     func spots(from all: [FishingSpot]) -> [FishingSpot] {
+        if collection == "trout" {
+            return all.filter { $0.troutStocking?.isEmpty == false }.sorted {
+                let a = $0.nextTroutDate() ?? .distantFuture, b = $1.nextTroutDate() ?? .distantFuture
+                return a == b ? $0.name < $1.name : a < b
+            }
+        }
+        return byConditions(all)
+    }
+
+    private func byConditions(_ all: [FishingSpot]) -> [FishingSpot] {
         all.filter { spot in
             spot.access != .privateNoAccess && spot.species.contains(where: species.contains)
         }

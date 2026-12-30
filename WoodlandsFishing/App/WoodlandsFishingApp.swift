@@ -7,7 +7,7 @@ struct WoodlandsFishingApp: App {
     @State private var store = SpotStore()
     @State private var locationManager = LocationManager()
     @State private var userData = UserDataStore()
-    @State private var showSplash = true
+    @State private var showSplash = !ScreenshotMode.isOn
 
     init() {
         // Cap ad content to a rating suitable for a general-audience fishing
@@ -17,7 +17,7 @@ struct WoodlandsFishingApp: App {
         GADMobileAds.sharedInstance().requestConfiguration.maxAdContentRating = .general
         // Initialize Google Mobile Ads SDK. Ads start loading immediately;
         // the BannerAdView call sites kick off individual requests when shown.
-        GADMobileAds.sharedInstance().start(completionHandler: nil)
+        if !ScreenshotMode.isOn { GADMobileAds.sharedInstance().start(completionHandler: nil) }
     }
 
     var body: some Scene {
@@ -27,6 +27,12 @@ struct WoodlandsFishingApp: App {
                     .environment(store)
                     .environment(locationManager)
                     .environment(userData)
+                    .onAppear {
+                        if ScreenshotMode.screen == "detail" {
+                            store.pendingDeepLinkedSpotID = store.spots.first { $0.name == "Lake Paloma" }?.id
+                        }
+                        if ScreenshotMode.screen == "trout" { store.pendingSeasonID = "trout" }
+                    }
                     .onChange(of: locationManager.location) { _, newValue in
                         store.userLocation = newValue
                     }
@@ -65,7 +71,7 @@ struct WoodlandsFishingApp: App {
                         //   2. user responds to the location prompt
                         //   3. authorizationStatus changes → .task(id:) re-fires
                         //   4. brief breathing room, then ATT prompt appears
-                        guard locationManager.authorizationStatus != .notDetermined else { return }
+                        guard !ScreenshotMode.isOn, locationManager.authorizationStatus != .notDetermined else { return }
                         try? await Task.sleep(nanoseconds: 700_000_000)
                         if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
                             _ = await ATTrackingManager.requestTrackingAuthorization()

@@ -17,8 +17,6 @@ struct SubmitSpotSheet: View {
     @State private var manualLat: String = ""
     @State private var manualLon: String = ""
 
-    private let contactEmail = "anthony@subtlefoodie.com"
-
     private var resolvedCoordinate: CLLocationCoordinate2D? {
         if useMyLocation, let loc = locationManager.location {
             return loc.coordinate
@@ -62,7 +60,7 @@ struct SubmitSpotSheet: View {
                 } header: {
                     Text("Where is it?")
                 } footer: {
-                    Text("Pro tip: in Google Maps, long-press the exact spot, then tap the coordinates at the top to copy them.")
+                    Text("In Google Maps, press and hold the exact spot, then tap the coordinates at the top to copy them.")
                 }
 
                 Section {
@@ -71,7 +69,7 @@ struct SubmitSpotSheet: View {
                 } header: {
                     Text("Anything else?")
                 } footer: {
-                    Text("Species, access (bank/boat), parking, known restrictions, catch-and-release rules — anything you know that would help others.")
+                    Text("Fish you have caught there, bank or boat access, parking and any posted rules.")
                 }
 
                 Section {
@@ -87,9 +85,11 @@ struct SubmitSpotSheet: View {
                     }
                     .disabled(!canSubmit)
                 } footer: {
-                    Text("Opens your Mail app with a pre-filled message to the developer. Once received, the spot is verified and added to the live data — usually within a few days. No account, no signup.")
+                    Text("Opens a filled-in email in your Mail app. We check each suggestion before adding it.")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.fgBone)
             .navigationTitle("Suggest a spot")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -111,9 +111,9 @@ struct SubmitSpotSheet: View {
         Notes:
         \(notes.isEmpty ? "(none)" : notes)
 
-        — Submitted from The Woodlands Fishing Guide app
+        Submitted from The Woodlands Fishing Guide app
         """
-        let mailto = "mailto:\(contactEmail)?subject=\(subject.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")&body=\(body.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"
+        let mailto = "mailto:\(AboutSheet.contactEmail)?subject=\(subject.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")&body=\(body.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"
         if let url = URL(string: mailto) {
             UIApplication.shared.open(url)
             dismiss()

@@ -75,6 +75,11 @@ struct SeasonCollectionView: View {
         .fgCard()
     }
 
+    private func rowNote(_ spot: FishingSpot) -> String {
+        if season.collection == "trout" { return spot.troutNote() ?? "Done for this season" }
+        return "\(spot.access.displayName) · \(spot.boatAccess.displayName)"
+    }
+
     private func section(_ title: String, spots: [FishingSpot]) -> some View {
         VStack(alignment: .leading, spacing: FG.space.sm) {
             FGSectionHeader(title: title, trailing: "\(spots.count)")
@@ -86,7 +91,7 @@ struct SeasonCollectionView: View {
                                 .font(.fgBodyBold)
                                 .foregroundStyle(Color.fgInk)
                                 .multilineTextAlignment(.leading)
-                            Text("\(spot.access.displayName) · \(spot.boatAccess.displayName)")
+                            Text(rowNote(spot))
                                 .font(.fgCaption)
                                 .foregroundStyle(Color.fgSlate)
                         }

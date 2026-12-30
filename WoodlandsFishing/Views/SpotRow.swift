@@ -7,40 +7,59 @@ struct SpotRow: View {
     @Environment(UserDataStore.self) private var userData
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: .top, spacing: FG.space.md) {
             Circle()
                 .fill(spot.access.pinColor)
-                .frame(width: 10, height: 10)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
+                .frame(width: 12, height: 12)
+                .padding(.top, 5)
+                .accessibilityLabel(spot.access.displayName)
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(spot.name)
-                        .font(.headline)
+                        .font(.system(.headline, design: .serif))
+                        .foregroundStyle(Color.fgInk)
                     if userData.isFavorite(spot.id) {
                         Image(systemName: "heart.fill")
                             .font(.caption2)
-                            .foregroundStyle(.pink)
+                            .foregroundStyle(Color.fgAmber)
+                            .accessibilityLabel("Favorite")
                     }
                 }
-                HStack(spacing: 6) {
-                    Text(spot.manager)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                    if spot.catchAndReleaseOnly {
-                        Text("• C&R")
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(.orange)
-                    }
+                Text(spot.manager)
+                    .font(.caption)
+                    .foregroundStyle(Color.fgSlate)
+                    .lineLimit(1)
+                Text(facts)
+                    .font(.caption)
+                    .foregroundStyle(Color.fgSlate)
+                    .lineLimit(1)
+                if let trout = spot.troutNote() {
+                    Label(trout, systemImage: "fish.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Color.fgDeepLake)
                 }
             }
-            Spacer()
+            Spacer(minLength: FG.space.sm)
             if let distanceText {
                 Text(distanceText)
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.fgSlate)
+                    .padding(.top, 3)
             }
         }
         .padding(.vertical, 4)
+    }
+
+    private var facts: String {
+        if spot.access == .privateNoAccess { return "Residents only" }
+        var parts: [String] = [spot.catchAndReleaseOnly ? "Catch & release" : "Can keep fish"]
+        switch spot.boatAccess {
+        case .kayakCanoe: parts.append("Kayak")
+        case .trailerRamp: parts.append("Boat ramp")
+        case .none: break
+        }
+        if spot.access == .publicLimited { parts.append("Limited access") }
+        return parts.joined(separator: " · ")
     }
 
     private var distanceText: String? {

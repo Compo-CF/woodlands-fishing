@@ -36,6 +36,8 @@ extension Color {
         light: (26,  26,  26),
         dark:  (242, 238, 226)
     )
+    // Text on amber: dark in both modes (ink flips to near-white, unreadable on amber).
+    static let fgOnAmber = Color(red: 26 / 255, green: 26 / 255, blue: 26 / 255)
     static let fgSlate = Color.fgAdaptive(
         light: (92,  102, 112),
         dark:  (136, 145, 160)

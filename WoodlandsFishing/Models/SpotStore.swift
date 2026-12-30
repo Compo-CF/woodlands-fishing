@@ -129,6 +129,7 @@ final class SpotStore {
             if filter.bankOnly && !spot.bankFishing { return false }
             if filter.boatOnly && spot.boatAccess == .none { return false }
             if filter.rampOnly && spot.boatAccess != .trailerRamp { return false }
+            if filter.troutOnly && (spot.troutStocking ?? []).isEmpty { return false }
             if filter.favoritesOnly && !favoriteIDs.contains(spot.id) { return false }
             if !filter.selectedSpecies.isEmpty {
                 if Set(spot.species).isDisjoint(with: filter.selectedSpecies) {
@@ -136,7 +137,7 @@ final class SpotStore {
                 }
             }
             if !filter.searchText.isEmpty,
-               !spot.name.localizedCaseInsensitiveContains(filter.searchText) {
+               !spot.matches(search: filter.searchText) {
                 return false
             }
             return true
@@ -161,8 +162,15 @@ struct SpotFilter {
     /// Narrower than boatOnly — only spots with a trailer ramp (motorboat OK).
     var rampOnly: Bool = false
     var favoritesOnly: Bool = false
+    var troutOnly: Bool = false
     var selectedSpecies: Set<Species> = []
     var searchText: String = ""
+
+    var activeCount: Int {
+        [publicOnly, keepFishOnly, bankOnly, boatOnly, rampOnly, favoritesOnly, troutOnly].filter { $0 }.count
+            + selectedSpecies.count
+            + (searchText.trimmingCharacters(in: .whitespaces).isEmpty ? 0 : 1)
+    }
 }
 
 private struct SpotsFile: Codable {

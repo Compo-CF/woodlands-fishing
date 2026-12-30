@@ -31,6 +31,9 @@ targets:
   WoodlandsFishing:
     type: application
     platform: iOS
+    scheme:
+      testTargets:
+        - WoodlandsFishingTests
     sources:
       - path: WoodlandsFishing
         excludes:
@@ -41,7 +44,7 @@ targets:
       path: WoodlandsFishing/Info.plist
       properties:
         CFBundleDisplayName: WFG
-        CFBundleShortVersionString: "2.3"
+        CFBundleShortVersionString: "2.4"
         # Build number comes from CURRENT_PROJECT_VERSION (scripts/testflight.sh passes the git commit count).
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleIconName: AppIcon
@@ -167,3 +170,15 @@ targets:
         PROVISIONING_PROFILE_SPECIFIER: "$(FISHING_APP_PROFILE)"
         # Fallback for manual Xcode archives; scripts/testflight.sh overrides it with the commit count.
         CURRENT_PROJECT_VERSION: "13"
+
+  WoodlandsFishingTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: WoodlandsFishingTests
+    dependencies:
+      - target: WoodlandsFishing
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.compofelice.WoodlandsFishingTests

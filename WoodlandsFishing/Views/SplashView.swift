@@ -109,7 +109,7 @@ struct SplashView: View {
 
 /// Minimal field-guide bass silhouette, facing left. ~25-point outline — not
 /// anatomically correct, just enough to read as "largemouth bass" at a glance.
-private struct BassSilhouette: Shape {
+struct BassSilhouette: Shape {
     func path(in rect: CGRect) -> Path {
         var p = Path()
         let w = rect.width

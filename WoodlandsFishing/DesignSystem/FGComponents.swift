@@ -102,7 +102,7 @@ struct FGChip: View {
                 lineWidth: FG.stroke.medium
             )
         )
-        .foregroundStyle(style == .filled ? Color.fgInk : Color.fgPine)
+        .foregroundStyle(style == .filled ? Color.fgOnAmber : Color.fgPine)
     }
 }
 
@@ -138,7 +138,7 @@ struct FGButton: View {
                     lineWidth: FG.stroke.medium
                 )
             )
-            .foregroundStyle(style == .primary ? Color.fgInk : Color.fgPine)
+            .foregroundStyle(style == .primary ? Color.fgOnAmber : Color.fgPine)
         }
         .buttonStyle(.plain)
     }
@@ -176,5 +176,23 @@ struct FGHairline: View {
         Rectangle()
             .fill(color.opacity(opacity))
             .frame(height: height)
+    }
+}
+
+// MARK: - FGAppMark
+// Amber disc + bass, the same mark as the splash and the app icon.
+struct FGAppMark: View {
+    let size: CGFloat
+
+    var body: some View {
+        ZStack {
+            Circle().fill(Color.fgAmber)
+            BassSilhouette()
+                .fill(Color.fgOnAmber)
+                .frame(width: size * 0.78, height: size * 0.39)
+        }
+        .frame(width: size, height: size)
+        .overlay(Circle().stroke(Color.fgInk.opacity(0.85), lineWidth: FG.stroke.medium))
+        .accessibilityHidden(true)
     }
 }

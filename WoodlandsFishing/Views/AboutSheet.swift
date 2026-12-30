@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// About sheet shown from the Map tab's top-right info button.
-/// Lists version, support / Ko-fi link, contact, GitHub, privacy policy.
+/// Opened from the Map tab's info button: version, support, contact and privacy.
 struct AboutSheet: View {
+    static let contactEmail = "hello@afterhoursdevstudio.com"
+
     @Environment(\.dismiss) private var dismiss
     @State private var showingOnboardingReplay = false
     @State private var showingSubmitSpot = false
@@ -17,17 +18,37 @@ struct AboutSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
-                    header
-                    linksCard
-                    tipJarButton
-                    suggestSpotButton
-                    showIntroButton
-                    footer
+                VStack(alignment: .leading, spacing: FG.space.xxl) {
+                    HStack(spacing: FG.space.lg) {
+                        FGAppMark(size: 64)
+                        VStack(alignment: .leading, spacing: FG.space.xs) {
+                            Text("The Woodlands Fishing Guide")
+                                .font(.fgDisplaySm)
+                                .foregroundStyle(Color.fgInk)
+                            Text(versionString)
+                                .font(.fgCaption)
+                                .foregroundStyle(Color.fgSlate)
+                        }
+                    }
+                    VStack(spacing: 0) {
+                        row("Suggest a spot or a fix", icon: "mappin.and.ellipse") { showingSubmitSpot = true }
+                        FGHairline()
+                        row("Leave a tip", icon: "cup.and.saucer") { showingTipJar = true }
+                        FGHairline()
+                        row("Show the welcome page", icon: "book") { showingOnboardingReplay = true }
+                        FGHairline()
+                        link("Contact", icon: "envelope", url: "mailto:\(Self.contactEmail)")
+                        FGHairline()
+                        link("Privacy policy", icon: "hand.raised", url: "https://afterhoursdevstudio.com/woodlands-fishing-guide/privacy/")
+                    }
+                    .fgCard(padding: FG.space.md, fill: .fgKraft)
+                    Text("Spot information comes from public sources and field visits. Weather is from the National Weather Service. Rules and access can change, so check the official source linked on each spot. This app is not affiliated with The Woodlands Township or Texas Parks & Wildlife.")
+                        .font(.fgCaption)
+                        .foregroundStyle(Color.fgSlate)
                 }
-                .padding(.vertical, 24)
-                .padding(.horizontal)
+                .padding(FG.space.lg)
             }
+            .background(Color.fgBone.ignoresSafeArea())
             .navigationTitle("About")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -35,174 +56,38 @@ struct AboutSheet: View {
                     Button("Done") { dismiss() }
                 }
             }
-            .sheet(isPresented: $showingOnboardingReplay) {
-                OnboardingSheet()
-            }
-            .sheet(isPresented: $showingSubmitSpot) {
-                SubmitSpotSheet()
-            }
-            .sheet(isPresented: $showingTipJar) {
-                TipJarView()
-            }
+            .sheet(isPresented: $showingOnboardingReplay) { OnboardingSheet() }
+            .sheet(isPresented: $showingSubmitSpot) { SubmitSpotSheet() }
+            .sheet(isPresented: $showingTipJar) { TipJarView() }
         }
     }
 
-    private var tipJarButton: some View {
-        Button {
-            showingTipJar = true
-        } label: {
-            HStack {
-                Image(systemName: "cup.and.saucer.fill")
-                    .foregroundStyle(.orange)
-                Text("Leave a tip")
-                    .font(.subheadline.weight(.medium))
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .padding(14)
-            .background(Color.orange.opacity(0.10), in: .rect(cornerRadius: 12))
-            .foregroundStyle(.primary)
+    private func row(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) { rowLabel(title, icon: icon, trailing: "chevron.right") }
+            .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private func link(_ title: String, icon: String, url: String) -> some View {
+        if let url = URL(string: url) {
+            Link(destination: url) { rowLabel(title, icon: icon, trailing: "arrow.up.right") }
         }
     }
 
-    private var suggestSpotButton: some View {
-        Button {
-            showingSubmitSpot = true
-        } label: {
-            HStack {
-                Image(systemName: "plus.circle.fill")
-                    .foregroundStyle(.green)
-                Text("Suggest a missing spot")
-                    .font(.subheadline.weight(.medium))
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .padding(14)
-            .background(Color.green.opacity(0.10), in: .rect(cornerRadius: 12))
-            .foregroundStyle(.primary)
+    private func rowLabel(_ title: String, icon: String, trailing: String) -> some View {
+        HStack(spacing: FG.space.md) {
+            Image(systemName: icon)
+                .foregroundStyle(Color.fgDeepLake)
+                .frame(width: 26)
+            Text(title)
+                .font(.body)
+                .foregroundStyle(Color.fgInk)
+            Spacer()
+            Image(systemName: trailing)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Color.fgSlate)
         }
-    }
-
-    private var showIntroButton: some View {
-        Button {
-            showingOnboardingReplay = true
-        } label: {
-            HStack {
-                Image(systemName: "sparkles")
-                Text("Show app intro again")
-                    .font(.subheadline.weight(.medium))
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .padding(14)
-            .background(Color.secondary.opacity(0.10), in: .rect(cornerRadius: 12))
-            .foregroundStyle(.primary)
-        }
-    }
-
-    private var header: some View {
-        VStack(spacing: 10) {
-            Image(systemName: "fish.fill")
-                .font(.system(size: 44, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 88, height: 88)
-                .background(
-                    LinearGradient(
-                        colors: [Color(red: 0.04, green: 0.31, blue: 0.34),
-                                 Color(red: 0.18, green: 0.66, blue: 0.70)],
-                        startPoint: .top, endPoint: .bottom
-                    ),
-                    in: .rect(cornerRadius: 20)
-                )
-            Text("The Woodlands Fishing Guide")
-                .font(.title3.weight(.semibold))
-                .multilineTextAlignment(.center)
-            Text(versionString)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .padding(.top, 8)
-    }
-
-    private var linksCard: some View {
-        VStack(spacing: 0) {
-            // Ko-fi link removed 2026-06-30 after Apple Review flagged it under
-            // Guideline 3.1.1 (external donation mechanism for a digital-content
-            // app). Support-the-developer path is now exclusively the in-app
-            // IAP Tip Jar (see tipJarButton below).
-            AboutLink(
-                icon: "envelope.fill",
-                iconBg: .blue,
-                title: "Contact",
-                subtitle: "anthony@subtlefoodie.com",
-                url: "mailto:anthony@subtlefoodie.com"
-            )
-            Divider().padding(.leading, 58)
-            AboutLink(
-                icon: "chevron.left.forwardslash.chevron.right",
-                iconBg: .black,
-                title: "View on GitHub",
-                subtitle: "Compo-CF/woodlands-fishing",
-                url: "https://github.com/Compo-CF/woodlands-fishing"
-            )
-            Divider().padding(.leading, 58)
-            AboutLink(
-                icon: "doc.text.fill",
-                iconBg: .gray,
-                title: "Privacy Policy",
-                subtitle: nil,
-                url: "https://afterhoursdevstudio.com/woodlands-fishing-guide/privacy/"
-            )
-        }
-        .background(Color.secondary.opacity(0.10), in: .rect(cornerRadius: 14))
-    }
-
-    private var footer: some View {
-        Text("Spot data is compiled from public sources. Permit and fishing rules can change — verify with the official source linked on each spot.")
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 12)
-    }
-}
-
-private struct AboutLink: View {
-    let icon: String
-    let iconBg: Color
-    let title: String
-    let subtitle: String?
-    let url: String
-
-    var body: some View {
-        Link(destination: URL(string: url)!) {
-            HStack(spacing: 14) {
-                Image(systemName: icon)
-                    .font(.callout)
-                    .foregroundStyle(.white)
-                    .frame(width: 30, height: 30)
-                    .background(iconBg, in: .rect(cornerRadius: 7))
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(title)
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.primary)
-                    if let subtitle {
-                        Text(subtitle)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                Spacer()
-                Image(systemName: "arrow.up.right.square")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            .padding(14)
-        }
+        .frame(minHeight: 48)
+        .contentShape(Rectangle())
     }
 }

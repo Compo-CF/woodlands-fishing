@@ -11,22 +11,33 @@ struct MapTabView: View {
 
     var body: some View {
         @Bindable var store = store
+        let spots = store.filteredSpots(favoriteIDs: userData.favoriteSpotIDs)
         NavigationStack {
             ClusteredMapView(
-                spots: store.filteredSpots(favoriteIDs: userData.favoriteSpotIDs),
+                spots: spots,
                 favoriteIDs: userData.favoriteSpotIDs,
                 selectedSpot: $selectedSpot
             )
             .ignoresSafeArea(edges: .horizontal)
-            .safeAreaInset(edge: .top) {
-                FilterBar(filter: $store.filter)
-                    .background(.thinMaterial)
+            .overlay {
+                if spots.isEmpty {
+                    Text("No spots match these filters.")
+                        .font(.fgBodyBold)
+                        .foregroundStyle(Color.fgInk)
+                        .fgCard()
+                        .padding(FG.space.xxl)
+                }
             }
-            .safeAreaInset(edge: .bottom) {
-                BannerAdView(adUnitID: bannerAdUnitID)
-                    .frame(height: 50)
-                    .frame(maxWidth: .infinity)
-                    .background(.thinMaterial)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                FilterBar(filter: $store.filter, shown: spots.count, total: store.spots.count)
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !ScreenshotMode.isOn {
+                    BannerAdView(adUnitID: bannerAdUnitID)
+                        .frame(height: 50)
+                        .frame(maxWidth: .infinity)
+                        .background(Color.fgBone)
+                }
             }
             .sheet(item: $selectedSpot) { spot in
                 NavigationStack {
@@ -38,12 +49,14 @@ struct MapTabView: View {
                 AboutSheet()
             }
             .onAppear {
-                if locationManager.authorizationStatus == .notDetermined {
+                // On first launch the welcome sheet is up; ContentView asks once it closes.
+                if userData.hasSeenOnboarding, locationManager.authorizationStatus == .notDetermined {
                     locationManager.requestPermission()
                 }
             }
             .navigationTitle("Woodlands Fishing Guide")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Color.fgBone, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {

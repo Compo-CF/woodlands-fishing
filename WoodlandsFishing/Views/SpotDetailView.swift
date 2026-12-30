@@ -20,7 +20,8 @@ struct SpotDetailView: View {
                 heroCard
                 titleBlock
                 weatherSection
-                atAGlanceSection
+                troutSection
+                if !atAGlanceChips.isEmpty { atAGlanceSection }
                 speciesSection
                 permitsSection
                 detailsSection
@@ -142,7 +143,7 @@ struct SpotDetailView: View {
                     .foregroundStyle(Color.fgSlate)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            FGBadge(text: accessBadgeText, color: spot.access.fgPinColor)
+            FGBadge(text: accessBadgeText, color: spot.access.pinColor)
             if let last = userData.lastVisit(for: spot.id) {
                 Text("Last fished \(last.date.formatted(.relative(presentation: .named)))")
                     .font(.fgCaption)
@@ -175,6 +176,32 @@ struct SpotDetailView: View {
         VStack(alignment: .leading, spacing: FG.space.md) {
             FGSectionHeader(title: "Today on the water")
             WeatherCard(latitude: spot.latitude, longitude: spot.longitude, refreshToken: weatherRefreshToken)
+        }
+    }
+
+    // MARK: - Trout stocking (TPWD schedule)
+    @ViewBuilder
+    private var troutSection: some View {
+        if !spot.troutDates.isEmpty {
+            VStack(alignment: .leading, spacing: FG.space.md) {
+                FGSectionHeader(title: "Trout stocking")
+                VStack(alignment: .leading, spacing: FG.space.md) {
+                    Text(spot.troutNote() ?? "Done for this season")
+                        .font(.fgDisplaySm)
+                        .foregroundStyle(Color.fgInk)
+                    Text("Season dates: " + spot.troutDates.map { $0.formatted(.dateTime.month(.abbreviated).day()) }.joined(separator: ", "))
+                        .font(.fgBodySm)
+                        .foregroundStyle(Color.fgInk)
+                    Link(destination: URL(string: "https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml")!) {
+                        Label("Scheduled by Texas Parks & Wildlife. Dates can change, so check before you drive.", systemImage: "arrow.up.right")
+                            .font(.fgCaption)
+                            .foregroundStyle(Color.fgDeepLake)
+                            .multilineTextAlignment(.leading)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fgCard(fill: .fgKraft)
+            }
         }
     }
 
@@ -249,10 +276,10 @@ struct SpotDetailView: View {
             VStack(alignment: .leading, spacing: FG.space.lg) {
                 FGDataRow(label: "Manager", value: spot.manager)
                 if let parking = spot.parkingNotes {
-                    FGDataRow(label: "Access & parking", value: parking)
+                    detailText("Access & parking", parking)
                 }
                 if let restrictions = spot.restrictions {
-                    FGDataRow(label: "Restrictions", value: restrictions)
+                    detailText("Rules", restrictions)
                 }
                 if !spot.description.isEmpty {
                     Text(spot.description)
@@ -261,6 +288,19 @@ struct SpotDetailView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
+        }
+    }
+
+    private func detailText(_ label: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: FG.space.xs) {
+            Text(label.uppercased())
+                .font(.fgMonoCaps)
+                .tracking(1.1)
+                .foregroundStyle(Color.fgSlate)
+            Text(text)
+                .font(.fgBody)
+                .foregroundStyle(Color.fgInk)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -432,19 +472,6 @@ private struct FlowLayout: Layout {
             )
             x += size.width + spacing
             rowHeight = max(rowHeight, size.height)
-        }
-    }
-}
-
-// MARK: - AccessType -> FG palette
-// Scoped to this view for now; migrated into Enums.swift during task #6 pass.
-private extension AccessType {
-    var fgPinColor: Color {
-        switch self {
-        case .publicOpen: .fgPine
-        case .publicLimited: .fgAmber
-        case .privateContact: .fgSlate
-        case .privateNoAccess: .fgRust
         }
     }
 }

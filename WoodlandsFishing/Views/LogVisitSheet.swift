@@ -33,6 +33,8 @@ struct LogVisitSheet: View {
                     Text("Catch, conditions, anything to remember. Stored only on this device.")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.fgBone)
             .navigationTitle("Log a visit")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -18,6 +18,21 @@ struct ClusteredMapView: UIViewRepresentable {
         mapView.showsCompass = true
         mapView.showsScale = true
         mapView.pointOfInterestFilter = .excludingAll
+        mapView.isPitchEnabled = false
+        let locate = MKUserTrackingButton(mapView: mapView)
+        locate.translatesAutoresizingMaskIntoConstraints = false
+        locate.backgroundColor = UIColor(Color.fgBone)
+        locate.tintColor = UIColor(Color.fgDeepLake)
+        locate.layer.cornerRadius = 10
+        locate.clipsToBounds = true
+        locate.accessibilityLabel = "Show my location"
+        mapView.addSubview(locate)
+        NSLayoutConstraint.activate([
+            locate.widthAnchor.constraint(equalToConstant: 44),
+            locate.heightAnchor.constraint(equalToConstant: 44),
+            locate.trailingAnchor.constraint(equalTo: mapView.safeAreaLayoutGuide.trailingAnchor, constant: -12),
+            locate.bottomAnchor.constraint(equalTo: mapView.safeAreaLayoutGuide.bottomAnchor, constant: -28),
+        ])
         mapView.register(
             SpotAnnotationView.self,
             forAnnotationViewWithReuseIdentifier: SpotAnnotationView.reuseID
@@ -30,9 +45,11 @@ struct ClusteredMapView: UIViewRepresentable {
     }
 
     func updateUIView(_ mapView: MKMapView, context: Context) {
-        // We always remove and re-add all spot annotations on update. With 75–100
-        // spots this is fast and avoids diffing complexity when favorites change
-        // (since the favorite state changes the marker glyph).
+        // Skip untouched updates so pins do not blink; otherwise replace them all, which is fast
+        // at this size and also refreshes the favorite glyph.
+        let key = spots.map { "\($0.id)\($0.latitude)\($0.longitude)\(favoriteIDs.contains($0.id))" }
+        guard key != context.coordinator.shownKey else { return }
+        context.coordinator.shownKey = key
         let oldAnnotations = mapView.annotations.compactMap { $0 as? SpotAnnotation }
         mapView.removeAnnotations(oldAnnotations)
 
@@ -54,6 +71,7 @@ struct ClusteredMapView: UIViewRepresentable {
     final class Coordinator: NSObject, MKMapViewDelegate {
         let parent: ClusteredMapView
         var didFitInitial = false
+        var shownKey: [String] = []
         init(_ parent: ClusteredMapView) { self.parent = parent }
 
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
@@ -118,14 +136,8 @@ final class SpotAnnotationView: MKMarkerAnnotationView {
             displayPriority = .defaultHigh
             canShowCallout = false  // we open the SwiftUI sheet instead
 
-            let color: UIColor
-            switch spotAnno.spot.access {
-            case .publicOpen: color = .systemGreen
-            case .publicLimited: color = .systemYellow
-            case .privateContact: color = .systemGray
-            case .privateNoAccess: color = .systemRed
-            }
-            markerTintColor = color
+            markerTintColor = UIColor(spotAnno.spot.access.pinColor)
+            glyphTintColor = UIColor(Color.fgBone)
             glyphImage = UIImage(systemName: spotAnno.isFavorite ? "heart.fill" : "fish.fill")
         }
     }
@@ -138,7 +150,8 @@ final class ClusterAnnotationView: MKMarkerAnnotationView {
     override var annotation: MKAnnotation? {
         didSet {
             guard let cluster = annotation as? MKClusterAnnotation else { return }
-            markerTintColor = UIColor(red: 0.04, green: 0.42, blue: 0.45, alpha: 1.0)
+            markerTintColor = UIColor(Color.fgDeepLake)
+            glyphTintColor = UIColor(Color.fgBone)
             glyphText = "\(cluster.memberAnnotations.count)"
             displayPriority = .defaultHigh
         }

@@ -16,9 +16,12 @@ struct ListTabView: View {
 
     var body: some View {
         @Bindable var store = store
+        let spots = store.sortedSpots(favoriteIDs: userData.favoriteSpotIDs)
+        // Seasonal banners and history belong to browsing, not to a filtered result.
+        let browsing = store.filter.activeCount == 0
         NavigationStack(path: $navigationPath) {
             List {
-                if store.filter.searchText.isEmpty && !store.activeSeasons.isEmpty {
+                if browsing && !store.activeSeasons.isEmpty {
                     Section {
                         ForEach(store.activeSeasons) { season in
                             let count = season.spots(from: store.spots).count
@@ -26,11 +29,12 @@ struct ListTabView: View {
                                 SeasonBanner(season: season, count: count) {
                                     store.pendingSeasonID = season.id
                                 }
+                                .listRowBackground(Color.fgKraft)
                             }
                         }
                     }
                 }
-                if !recentlyViewedSpots.isEmpty && store.filter.searchText.isEmpty {
+                if !recentlyViewedSpots.isEmpty && browsing {
                     Section {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 10) {
@@ -41,38 +45,74 @@ struct ListTabView: View {
                                     .buttonStyle(.plain)
                                 }
                             }
-                            .padding(.horizontal, 2)
+                            .padding(.horizontal, FG.space.lg)
                         }
                         .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                        .listRowBackground(Color.fgBone)
+                        .listRowSeparator(.hidden)
                     } header: {
-                        Text("Recently viewed")
+                        header("Recently viewed")
                     }
                 }
                 Section {
-                    ForEach(store.sortedSpots(favoriteIDs: userData.favoriteSpotIDs)) { spot in
+                    ForEach(spots) { spot in
                         NavigationLink(value: spot) {
                             SpotRow(spot: spot)
                         }
+                        .listRowBackground(Color.fgBone)
                     }
                 } header: {
-                    if !recentlyViewedSpots.isEmpty && store.filter.searchText.isEmpty {
-                        Text("All spots")
+                    if browsing {
+                        header(store.userLocation == nil ? "All spots" : "All spots, nearest first")
                     }
                 }
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .background(Color.fgBone)
+            .scrollDismissesKeyboard(.immediately)
+            .overlay {
+                if spots.isEmpty { emptyState }
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                FilterBar(filter: $store.filter, shown: spots.count, total: store.spots.count)
             }
             .navigationDestination(for: FishingSpot.self) { spot in
                 SpotDetailView(spot: spot)
             }
-            .searchable(text: $store.filter.searchText, prompt: "Search spots")
             .navigationTitle("Spots")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Color.fgBone, for: .navigationBar)
         }
-        .onChange(of: store.pendingDeepLinkedSpotID) { _, newValue in
+        // initial: a link that cold-launches the app sets the ID before this tab first appears.
+        .onChange(of: store.pendingDeepLinkedSpotID, initial: true) { _, newValue in
             guard let id = newValue else { return }
             if let spot = store.spots.first(where: { $0.id == id }) {
                 navigationPath = [spot]
             }
             // Clear the signal so subsequent identical deep links still fire.
             store.pendingDeepLinkedSpotID = nil
+        }
+    }
+}
+
+private extension ListTabView {
+    func header(_ text: String) -> some View {
+        Text(text)
+            .font(.system(.headline, design: .serif))
+            .foregroundStyle(Color.fgInk)
+            .textCase(nil)
+    }
+
+    var emptyState: some View {
+        ContentUnavailableView {
+            Label(store.filter.favoritesOnly ? "No favorites here yet" : "No spots match", systemImage: "fish")
+        } description: {
+            Text(store.filter.favoritesOnly
+                 ? "Tap the heart on a spot to save it, or clear the filters."
+                 : "Try fewer filters or a different search.")
+        } actions: {
+            Button("Clear all") { store.filter = SpotFilter() }
         }
     }
 }
@@ -91,21 +131,21 @@ private struct RecentSpotCard: View {
                     .frame(width: 8, height: 8)
                 Text(spot.access.displayName)
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.fgSlate)
                     .textCase(.uppercase)
             }
             Text(spot.name)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.primary)
+                .foregroundStyle(Color.fgInk)
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
             Text(spot.manager)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.fgSlate)
                 .lineLimit(1)
         }
         .frame(width: 170, alignment: .leading)
         .padding(12)
-        .background(Color.secondary.opacity(0.10), in: .rect(cornerRadius: 12))
+        .background(Color.fgKraft, in: .rect(cornerRadius: FG.radius.md))
     }
 }

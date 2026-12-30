@@ -1,42 +1,60 @@
 name: iOS Build
 
+# Compiles, runs the unit tests, and saves real simulator screenshots of every main screen
+# (Debug-only `-shot` launch argument, see App/ScreenshotMode.swift).
 on:
   push:
-    branches: [main]
+    branches: [main, "v*"]
   pull_request:
     branches: [main]
   workflow_dispatch: {}
 
 jobs:
   build:
-    name: Build for iOS Simulator
+    name: Build, test, screenshots
     runs-on: macos-latest
-
+    timeout-minutes: 40
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Show Xcode version
-        run: xcodebuild -version
-
-      - name: Install XcodeGen
-        run: brew install xcodegen
-
+      - uses: actions/checkout@v4
       - name: Generate Xcode project
-        run: xcodegen generate
-
-      - name: Build (no code signing)
+        run: |
+          xcodebuild -version
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+      - name: Pick a 6.9 inch simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)['devices']
+          c = [(rt, x['name'], x['udid']) for rt, l in d.items() if 'iOS' in rt for x in l if 'Pro Max' in x['name']]
+          print(sorted(c)[-1][2])")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+      - name: Build and test
         run: |
           set -o pipefail
-          xcodebuild \
-            -project WoodlandsFishing.xcodeproj \
-            -scheme WoodlandsFishing \
-            -destination 'generic/platform=iOS Simulator' \
-            -configuration Debug \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGN_IDENTITY="" \
-            build | xcpretty
-        # NOTE: no '|| true' here — that previously masked all build failures
-        # and let compile errors pass as green. set -o pipefail makes the step
-        # fail if xcodebuild fails even through the xcpretty pipe.
+          xcodebuild -project WoodlandsFishing.xcodeproj -scheme WoodlandsFishing \
+            -destination "id=$UDID" -configuration Debug -derivedDataPath dd \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO \
+            test | xcpretty
+      - name: Screenshots
+        run: |
+          ID=com.compofelice.WoodlandsFishing
+          mkdir -p shots
+          xcrun simctl install "$UDID" dd/Build/Products/Debug-iphonesimulator/WoodlandsFishing.app
+          xcrun simctl status_bar "$UDID" override --time 7:12 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          xcrun simctl privacy "$UDID" grant location "$ID"
+          xcrun simctl location "$UDID" set 30.1689,-95.4800
+          for mode in light dark; do
+            xcrun simctl ui "$UDID" appearance $mode
+            for s in map spots detail trout permits welcome tips; do
+              xcrun simctl terminate "$UDID" "$ID" 2>/dev/null || true
+              xcrun simctl launch "$UDID" "$ID" -shot $s
+              sleep 14
+              xcrun simctl io "$UDID" screenshot "shots/$s-$mode.png"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
