@@ -6,9 +6,9 @@ from PIL import Image, ImageDraw, ImageFont
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 W, H = 1320, 2868
 BONE, INK, AMBER = (247, 241, 227), (26, 26, 26), (217, 126, 42)
-SHOTS = [('map-light', 'See where you can fish'), ('trout-light', 'Winter trout stocking dates'),
-         ('detail-light', 'Know the rules before you go'), ('spots-light', 'Find the nearest spot'),
-         ('permits-light', 'Licenses in plain language')]
+SHOTS = [('map-light', 'See where you can fish'), ('trout-light', 'Winter trout dates'),
+         ('detail-light', 'Know the rules first'), ('spots-light', 'Find the nearest spot'),
+         ('permits-light', 'Plain license rules')]
 font = ImageFont.truetype('C:/Windows/Fonts/georgiab.ttf', 92)
 for n, (name, title) in enumerate(SHOTS, 1):
     im = Image.new('RGB', (W, H), BONE); d = ImageDraw.Draw(im)
