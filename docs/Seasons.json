@@ -1,6 +1,33 @@
 {
   "seasons": [
     {
+      "id": "trout",
+      "title": "Trout Stocking",
+      "kicker": "Winter season",
+      "subtitle": "{count} ponds near The Woodlands on the Texas Parks & Wildlife rainbow trout schedule.",
+      "start": "11-20",
+      "end": "03-10",
+      "label": "Nov 24 – Mar 5",
+      "species": [],
+      "collection": "trout",
+      "icon": "fish.fill",
+      "tips": [
+        {
+          "icon": "calendar",
+          "text": "Dates come from the TPWD 2026-27 schedule and can change with weather. Check before you drive."
+        },
+        {
+          "icon": "clock",
+          "text": "Stocked trout bite best in the first days after a stocking."
+        },
+        {
+          "icon": "checkmark.seal",
+          "text": "Five trout per person per day, no minimum length. Anglers 17 and older need a freshwater license."
+        }
+      ],
+      "footnote": "Trout are stocked for people to catch and keep. They do not survive the Texas summer."
+    },
+    {
       "id": "winter",
       "title": "Winter Crappie Spots",
       "kicker": "Winter season",
@@ -32,7 +59,7 @@
       "id": "whitebass",
       "title": "White Bass Run",
       "kicker": "Late-winter run",
-      "subtitle": "{count} spots on and along Spring Creek where white bass are on the list.",
+      "subtitle": "{count} spots on and near Spring Creek and Cypress Creek where white bass are on the list.",
       "start": "01-15",
       "end": "03-31",
       "label": "Jan 15 – Mar 31",

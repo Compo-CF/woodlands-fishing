@@ -90,7 +90,7 @@
         "channelCatfish",
         "bluegill"
       ],
-      "parkingNotes": "Enter via Lakeside Park, 5001 W. Alden Bridge Dr. Marshy banks â€” kayak recommended.",
+      "parkingNotes": "Enter via Lakeside Park, 5001 W. Alden Bridge Dr. Marshy banks, kayak recommended.",
       "restrictions": "Game-warden patrolled. Verify TPWD license before fishing.",
       "description": "Largest of the Township-managed lakes outside Lake Woodlands. Catch-and-keep allowed.",
       "coverPhotoURL": null,
@@ -107,8 +107,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000004",
       "name": "Bear Branch Park Pond",
-      "latitude": 30.1918,
-      "longitude": -95.4947,
+      "latitude": 30.19015,
+      "longitude": -95.49394,
       "manager": "The Woodlands Township",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -336,8 +336,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000011",
       "name": "Northshore Park (Lake Woodlands north bank)",
-      "latitude": 30.1697,
-      "longitude": -95.4776,
+      "latitude": 30.16871,
+      "longitude": -95.47635,
       "manager": "The Woodlands Township",
       "waterBodyType": "lake",
       "access": "publicOpen",
@@ -369,8 +369,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000012",
       "name": "Riva Row / Hughes Landing (Waterway, west of Riva Row)",
-      "latitude": 30.1589,
-      "longitude": -95.4649,
+      "latitude": 30.16002,
+      "longitude": -95.46685,
       "manager": "The Woodlands Township",
       "waterBodyType": "river",
       "access": "publicLimited",
@@ -402,8 +402,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000013",
       "name": "Creekwood Park Pond",
-      "latitude": 30.1536,
-      "longitude": -95.4973,
+      "latitude": 30.15442,
+      "longitude": -95.49724,
       "manager": "The Woodlands Township",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -417,7 +417,7 @@
         "channelCatfish",
         "largemouthBass"
       ],
-      "parkingNotes": "Approximate location â€” verify.",
+      "parkingNotes": null,
       "restrictions": "Catch-and-release only.",
       "description": "Hosts annual March fishing derby. Large catfish reported.",
       "coverPhotoURL": null,
@@ -434,8 +434,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000014",
       "name": "Lake Harrison",
-      "latitude": 30.1413,
-      "longitude": -95.4737,
+      "latitude": 30.14125,
+      "longitude": -95.47287,
       "manager": "Private (The Woodlands Resort / Grogan's Mill area)",
       "waterBodyType": "lake",
       "access": "privateNoAccess",
@@ -450,8 +450,8 @@
         "bluegill"
       ],
       "parkingNotes": null,
-      "restrictions": "Mostly private â€” very limited public bank access.",
-      "description": "Shown for awareness. Not recommended as a destination â€” most of the shoreline is commercial/private.",
+      "restrictions": "Mostly private, very limited public bank access.",
+      "description": "Shown for awareness, not as a destination. Most of the shoreline is commercial or private.",
       "coverPhotoURL": null,
       "shadeLevel": null,
       "kidFriendly": null,
@@ -466,8 +466,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000015",
       "name": "W.G. Jones State Forest Ponds",
-      "latitude": 30.2309,
-      "longitude": -95.5035,
+      "latitude": 30.23093,
+      "longitude": -95.49724,
       "manager": "Texas A&M Forest Service",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -483,7 +483,7 @@
         "channelCatfish"
       ],
       "parkingNotes": "1328 FM 1488, ~1.5 miles west of I-45.",
-      "restrictions": "State Forest (NOT a State Park) â€” license still required. Day-use only.",
+      "restrictions": "State Forest (NOT a State Park), license still required. Day-use only.",
       "description": "Two small ponds in W.G. Jones State Forest. Family-friendly bank fishing.",
       "coverPhotoURL": null,
       "shadeLevel": null,
@@ -501,7 +501,7 @@
       "name": "Spring Creek @ Pundt Park",
       "latitude": 30.082,
       "longitude": -95.3811,
-      "manager": "Harris County Precinct 4",
+      "manager": "Harris County Parks",
       "waterBodyType": "creek",
       "access": "publicOpen",
       "permitsRequired": [
@@ -535,7 +535,7 @@
       "name": "Spring Creek @ Jesse H. Jones Park",
       "latitude": 30.0238,
       "longitude": -95.2943,
-      "manager": "Harris County Precinct 4",
+      "manager": "Harris County Parks",
       "waterBodyType": "creek",
       "access": "publicLimited",
       "permitsRequired": [
@@ -566,10 +566,10 @@
     },
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000018",
-      "name": "Spring Creek @ Collins Park",
-      "latitude": 30.045,
-      "longitude": -95.47,
-      "manager": "Harris County Precinct 4",
+      "name": "Cypress Creek @ Collins Park",
+      "latitude": 30.0115,
+      "longitude": -95.50716,
+      "manager": "Harris County Parks",
       "waterBodyType": "creek",
       "access": "publicOpen",
       "permitsRequired": [
@@ -582,9 +582,9 @@
         "whiteBass",
         "channelCatfish"
       ],
-      "parkingNotes": "Near Spring Creek / Cypress Creek confluence area.",
+      "parkingNotes": "Collins Park, 6727 Cypresswood Dr, Spring.",
       "restrictions": null,
-      "description": "Bank access along Spring Creek.",
+      "description": "Bank access along Cypress Creek.",
       "coverPhotoURL": null,
       "shadeLevel": null,
       "kidFriendly": null,
@@ -599,9 +599,9 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000019",
       "name": "Lake Conroe Beach Park (formerly Lake Conroe Park)",
-      "latitude": 30.4285,
-      "longitude": -95.584,
-      "manager": "SJRA (leased to 1097 Watersports â€” private operator)",
+      "latitude": 30.35722,
+      "longitude": -95.5875,
+      "manager": "SJRA (leased to 1097 Watersports, private operator)",
       "waterBodyType": "lake",
       "access": "publicLimited",
       "permitsRequired": [
@@ -617,9 +617,9 @@
         "crappie",
         "bluegill"
       ],
-      "parkingNotes": "Reopened May 2025 after 17-month closure. Now operated as a beach park with cabana rentals and fees. Confirm current bank-fishing rules with the operator before visiting.",
-      "restrictions": "Now a fee-based beach concept. Largemouth bass 16\" minimum (vs. 14\" statewide). 5-fish daily bag for all black bass combined. Grass carp catch-and-release only.",
-      "description": "Reopened May 2025 as Lake Conroe Beach Park under private management (1097 Watersports / Herbert family). New beach + cabana amenities; fishing access semantics differ from the pre-2024 Lake Conroe Park.",
+      "parkingNotes": "14968 Hwy 105 W, Montgomery. Beach park with cabana rentals and entry fees. Confirm current bank-fishing rules with the operator before visiting.",
+      "restrictions": "Entry fee. Largemouth bass 16\" minimum (vs. 14\" statewide). 5-fish daily bag for all black bass combined. Grass carp catch-and-release only.",
+      "description": "Lakefront park that reopened in May 2025 under private management. Ask about fishing access before you pay to enter.",
       "coverPhotoURL": null,
       "shadeLevel": null,
       "kidFriendly": null,
@@ -634,8 +634,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000020",
       "name": "Scott's Ridge Recreation Area (Lake Conroe)",
-      "latitude": 30.492,
-      "longitude": -95.673,
+      "latitude": 30.45303,
+      "longitude": -95.6303,
       "manager": "US Forest Service (Sam Houston NF)",
       "waterBodyType": "lake",
       "access": "publicOpen",
@@ -667,8 +667,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000021",
       "name": "FM 830 Public Boat Ramp (Lake Conroe)",
-      "latitude": 30.472,
-      "longitude": -95.575,
+      "latitude": 30.4133,
+      "longitude": -95.5714,
       "manager": "TPWD / Montgomery County",
       "waterBodyType": "lake",
       "access": "publicOpen",
@@ -733,8 +733,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000023",
       "name": "Alden Bridge Pond",
-      "latitude": 30.2051,
-      "longitude": -95.5408,
+      "latitude": 30.21144,
+      "longitude": -95.51422,
       "manager": "The Woodlands Township (Alden Bridge)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -749,7 +749,7 @@
         "largemouthBass",
         "channelCatfish"
       ],
-      "parkingNotes": "Near 7725 Alden Bridge Dr (approximate). Upper and lower ponds with a spillway.",
+      "parkingNotes": "Near 7725 Alden Bridge Dr. Upper and lower ponds with a spillway.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park ponds in the Alden Bridge village.",
       "coverPhotoURL": null,
@@ -781,7 +781,7 @@
         "bluegill",
         "largemouthBass"
       ],
-      "parkingNotes": "Alden Bridge village (approximate location).",
+      "parkingNotes": "Alden Bridge village.",
       "restrictions": "Catch-and-release only.",
       "description": "Neighborhood Township park pond.",
       "coverPhotoURL": null,
@@ -845,7 +845,7 @@
         "bluegill",
         "largemouthBass"
       ],
-      "parkingNotes": "Creekside Park village (approximate location).",
+      "parkingNotes": "Creekside Park village.",
       "restrictions": "Catch-and-release only.",
       "description": "Quiet natural-setting park pond in Creekside Park.",
       "coverPhotoURL": null,
@@ -860,75 +860,10 @@
       "sourceURL": "https://thewoodlands.guide/where-to-go/public-parks/creekside-park/"
     },
     {
-      "id": "A1B2C3D4-0000-4000-A000-000000000027",
-      "name": "Shenandoah Pond",
-      "latitude": 30.18,
-      "longitude": -95.45,
-      "manager": "The Woodlands Township",
-      "waterBodyType": "pond",
-      "access": "publicOpen",
-      "permitsRequired": [
-        "tpwdFreshwater"
-      ],
-      "catchAndReleaseOnly": true,
-      "bankFishing": true,
-      "boatAccess": "none",
-      "species": [
-        "bluegill",
-        "largemouthBass"
-      ],
-      "parkingNotes": "Approximate location â€” verify.",
-      "restrictions": "Catch-and-release only.",
-      "description": "Township catch-and-release pond near Shenandoah.",
-      "coverPhotoURL": null,
-      "shadeLevel": null,
-      "kidFriendly": null,
-      "familyNotes": null,
-      "bathroomType": null,
-      "launchFee": null,
-      "bestSeasonMonths": null,
-      "lastStockedDate": null,
-      "usgsGaugeID": null,
-      "sourceURL": "https://www.fishinginthewoodlands.com/"
-    },
-    {
-      "id": "A1B2C3D4-0000-4000-A000-000000000028",
-      "name": "Marilyn Edgar Park Pond",
-      "latitude": 30.1498,
-      "longitude": -95.4453,
-      "manager": "City of Oak Ridge North",
-      "waterBodyType": "pond",
-      "access": "publicOpen",
-      "permitsRequired": [
-        "tpwdFreshwater"
-      ],
-      "catchAndReleaseOnly": false,
-      "bankFishing": true,
-      "boatAccess": "none",
-      "species": [
-        "largemouthBass",
-        "bluegill",
-        "channelCatfish"
-      ],
-      "parkingNotes": "26531 S Hillside Dr, Oak Ridge North. Open 7am-10pm.",
-      "restrictions": "Check posted park rules.",
-      "description": "Public city park pond in Oak Ridge North.",
-      "coverPhotoURL": null,
-      "shadeLevel": null,
-      "kidFriendly": null,
-      "familyNotes": null,
-      "bathroomType": null,
-      "launchFee": null,
-      "bestSeasonMonths": null,
-      "lastStockedDate": null,
-      "usgsGaugeID": null,
-      "sourceURL": "https://www.oakridgenorth.com/parks-and-recreation"
-    },
-    {
       "id": "A1B2C3D4-0000-4000-A000-000000000029",
       "name": "Vision Park Pond",
-      "latitude": 30.1889,
-      "longitude": -95.4564,
+      "latitude": 30.1886,
+      "longitude": -95.4567,
       "manager": "City of Shenandoah",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -959,8 +894,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000030",
       "name": "Lake at Springwoods Village Nature Preserve",
-      "latitude": 30.0982,
-      "longitude": -95.4538,
+      "latitude": 30.10066,
+      "longitude": -95.45736,
       "manager": "Springwoods Village (Spring Creek Greenway)",
       "waterBodyType": "lake",
       "access": "publicLimited",
@@ -976,7 +911,7 @@
         "crappie"
       ],
       "parkingNotes": "Morning Dove Bend trailhead, 77389. Gravel-lot trail access.",
-      "restrictions": "Alligators present â€” use caution. Southeast corner of the area near I-45 and the Grand Parkway.",
+      "restrictions": "Alligators present, use caution. Southeast corner of the area near I-45 and the Grand Parkway.",
       "description": "150-acre nature preserve with public trail access and occasional fishing clinics.",
       "coverPhotoURL": null,
       "shadeLevel": null,
@@ -992,8 +927,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000031",
       "name": "Benders Landing Estates Lakes",
-      "latitude": 30.1,
-      "longitude": -95.45,
+      "latitude": 30.11489,
+      "longitude": -95.3745,
       "manager": "Benders Landing Estates HOA",
       "waterBodyType": "lake",
       "access": "privateNoAccess",
@@ -1009,7 +944,7 @@
         "channelCatfish"
       ],
       "parkingNotes": null,
-      "restrictions": "Residents and their guests only â€” not open to the public.",
+      "restrictions": "Residents and their guests only, not open to the public.",
       "description": "Six community lakes including a roughly 72-acre main lake. Shown for awareness; residents-only.",
       "coverPhotoURL": null,
       "shadeLevel": null,
@@ -1025,8 +960,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000032",
       "name": "Auburn Lakes",
-      "latitude": 30.1264,
-      "longitude": -95.5073,
+      "latitude": 30.13248,
+      "longitude": -95.51335,
       "manager": "Auburn Lakes HOA",
       "waterBodyType": "lake",
       "access": "privateNoAccess",
@@ -1041,7 +976,7 @@
         "bluegill"
       ],
       "parkingNotes": null,
-      "restrictions": "Residents only â€” HOA-managed.",
+      "restrictions": "Residents only, HOA-managed.",
       "description": "Three stocked community lakes. Shown for awareness; residents-only.",
       "coverPhotoURL": null,
       "shadeLevel": null,
@@ -1057,8 +992,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000033",
       "name": "Lake Holcomb (Falls at Imperial Oaks)",
-      "latitude": 30.12,
-      "longitude": -95.435,
+      "latitude": 30.1363,
+      "longitude": -95.36147,
       "manager": "Falls at Imperial Oaks HOA",
       "waterBodyType": "lake",
       "access": "privateNoAccess",
@@ -1084,39 +1019,7 @@
       "bestSeasonMonths": null,
       "lastStockedDate": null,
       "usgsGaugeID": null,
-      "sourceURL": "https://fallsatimperialoaks.com/lake-holcomb/"
-    },
-    {
-      "id": "A1B2C3D4-0000-4000-A000-000000000034",
-      "name": "Harmony Lake",
-      "latitude": 30.1,
-      "longitude": -95.43,
-      "manager": "Harmony community (MUD/HOA)",
-      "waterBodyType": "lake",
-      "access": "privateNoAccess",
-      "permitsRequired": [
-        "none"
-      ],
-      "catchAndReleaseOnly": false,
-      "bankFishing": false,
-      "boatAccess": "none",
-      "species": [
-        "largemouthBass",
-        "bluegill"
-      ],
-      "parkingNotes": null,
-      "restrictions": "Residents and guests only; non-resident access unconfirmed.",
-      "description": "Community amenity lake. Shown for awareness; treat as residents-only.",
-      "coverPhotoURL": null,
-      "shadeLevel": null,
-      "kidFriendly": null,
-      "familyNotes": null,
-      "bathroomType": null,
-      "launchFee": null,
-      "bestSeasonMonths": null,
-      "lastStockedDate": null,
-      "usgsGaugeID": null,
-      "sourceURL": "https://www.homes.com/local-guide/spring-tx/harmony-neighborhood/"
+      "sourceURL": "https://fallsatimperialoaks.com/"
     },
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000035",
@@ -1135,7 +1038,7 @@
       "species": [
         "largemouthBass"
       ],
-      "parkingNotes": "Near 7250 Alden Bridge Dr, 77382 (approximate).",
+      "parkingNotes": "Near 7250 Alden Bridge Dr, 77382.",
       "restrictions": "Catch-and-release only.",
       "description": "Township lake in the Alden Bridge village.",
       "coverPhotoURL": null,
@@ -1167,7 +1070,7 @@
         "bluegill",
         "largemouthBass"
       ],
-      "parkingNotes": "Cochran's Crossing village (approximate location).",
+      "parkingNotes": "Cochran's Crossing village.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt lake in Cochran's Crossing.",
       "coverPhotoURL": null,
@@ -1200,7 +1103,7 @@
         "bluegill",
         "channelCatfish"
       ],
-      "parkingNotes": "Woodlands neighborhood pond, 77381 area (approximate â€” location not precisely pinned).",
+      "parkingNotes": "Walk in from the neighborhood streets, 77381.",
       "restrictions": "Catch-and-release only. Roughly 20% of shoreline is publicly accessible; rest is private.",
       "description": "Neighborhood lake with limited public bank access.",
       "coverPhotoURL": null,
@@ -1217,8 +1120,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000038",
       "name": "Shadow Lake",
-      "latitude": 30.181,
-      "longitude": -95.5073,
+      "latitude": 30.18104,
+      "longitude": -95.50643,
       "manager": "The Woodlands Township (Cochran's Crossing)",
       "waterBodyType": "lake",
       "access": "publicLimited",
@@ -1232,7 +1135,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "Cochran's Crossing (approximate location).",
+      "parkingNotes": "Cochran's Crossing.",
       "restrictions": "Catch-and-release only. Partial public bank access (~30-40%).",
       "description": "Township lake/marsh in Cochran's Crossing.",
       "coverPhotoURL": null,
@@ -1249,8 +1152,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000039",
       "name": "Shadowpoint Pond",
-      "latitude": 30.1865,
-      "longitude": -95.504,
+      "latitude": 30.18735,
+      "longitude": -95.50355,
       "manager": "The Woodlands Township (Cochran's Crossing)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -1264,7 +1167,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "W Shadowpoint Cir, 77381 (approximate).",
+      "parkingNotes": "W Shadowpoint Cir, 77381.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Cochran's Crossing.",
       "coverPhotoURL": null,
@@ -1293,7 +1196,7 @@
       "bankFishing": true,
       "boatAccess": "none",
       "species": [],
-      "parkingNotes": "271 Split Rock Rd, 77381 (approximate). Street parking only.",
+      "parkingNotes": "271 Split Rock Rd, 77381. Street parking only.",
       "restrictions": "Catch-and-release only. Street parking only.",
       "description": "Township lake in Grogan's Mill.",
       "coverPhotoURL": null,
@@ -1310,8 +1213,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000041",
       "name": "Hidden Lake Pond",
-      "latitude": 30.1803,
-      "longitude": -95.4953,
+      "latitude": 30.17932,
+      "longitude": -95.49537,
       "manager": "The Woodlands Township (Grogan's Mill)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -1326,7 +1229,7 @@
         "bluegill",
         "channelCatfish"
       ],
-      "parkingNotes": "105 S Mill Trace Dr, 77381 (approximate). Concrete bank pad.",
+      "parkingNotes": "105 S Mill Trace Dr, 77381. Concrete bank pad.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Grogan's Mill.",
       "coverPhotoURL": null,
@@ -1359,7 +1262,7 @@
         "bluegill",
         "channelCatfish"
       ],
-      "parkingNotes": "155 Capstone Cir, 77381 (approximate).",
+      "parkingNotes": "155 Capstone Cir, 77381.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Cochran's Crossing.",
       "coverPhotoURL": null,
@@ -1392,7 +1295,7 @@
         "channelCatfish",
         "bluegill"
       ],
-      "parkingNotes": "178 N Mill Trace Dr, 77381 (approximate).",
+      "parkingNotes": "178 N Mill Trace Dr, 77381.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Grogan's Mill.",
       "coverPhotoURL": null,
@@ -1423,7 +1326,7 @@
       "species": [
         "bluegill"
       ],
-      "parkingNotes": "S Millbend, Grogan's Mill (approximate).",
+      "parkingNotes": "S Millbend, Grogan's Mill.",
       "restrictions": "Catch-and-release only. Limited bank access (~10%), partly gated.",
       "description": "Township pond in Grogan's Mill; sparse fishing.",
       "coverPhotoURL": null,
@@ -1456,7 +1359,7 @@
         "bluegill",
         "channelCatfish"
       ],
-      "parkingNotes": "Off Kuykendahl Rd, Panther Creek (approximate).",
+      "parkingNotes": "Off Kuykendahl Rd, Panther Creek.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Panther Creek.",
       "coverPhotoURL": null,
@@ -1473,8 +1376,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000046",
       "name": "Kuykendahl Retention Pond",
-      "latitude": 30.177,
-      "longitude": -95.492,
+      "latitude": 30.1878,
+      "longitude": -95.5354,
       "manager": "The Woodlands Township (Panther Creek)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -1490,7 +1393,7 @@
         "bluegill",
         "channelCatfish"
       ],
-      "parkingNotes": "Off Kuykendahl Rd, Panther Creek (approximate).",
+      "parkingNotes": "Off Kuykendahl Rd, Panther Creek.",
       "restrictions": "Catch-and-release only.",
       "description": "Township retention pond in Panther Creek.",
       "coverPhotoURL": null,
@@ -1523,7 +1426,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "7500 N Windvale Cir, 77382 (approximate).",
+      "parkingNotes": "7500 N Windvale Cir, 77382.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Alden Bridge.",
       "coverPhotoURL": null,
@@ -1540,9 +1443,9 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000048",
       "name": "Evergreen Pond",
-      "latitude": 30.1,
-      "longitude": -95.49,
-      "manager": "The Woodlands Township (Creekside Park)",
+      "latitude": 30.16887,
+      "longitude": -95.46467,
+      "manager": "The Woodlands Township",
       "waterBodyType": "pond",
       "access": "publicOpen",
       "permitsRequired": [
@@ -1554,9 +1457,9 @@
       "species": [
         "bluegill"
       ],
-      "parkingNotes": "950 Evergreen Cir, 77389 (approximate).",
+      "parkingNotes": "950 Evergreen Cir. No lot of its own; nearby business lots are easier on weekends and after 5 pm.",
       "restrictions": "Catch-and-release only.",
-      "description": "Township greenbelt pond near Creekside/Indian Springs.",
+      "description": "Small Township park pond near the north end of Grogans Mill Rd.",
       "coverPhotoURL": null,
       "shadeLevel": null,
       "kidFriendly": null,
@@ -1571,8 +1474,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000049",
       "name": "Mason Pond",
-      "latitude": 30.1873,
-      "longitude": -95.4678,
+      "latitude": 30.18921,
+      "longitude": -95.46754,
       "manager": "The Woodlands Township (Grogan's Mill)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -1583,7 +1486,7 @@
       "bankFishing": true,
       "boatAccess": "none",
       "species": [],
-      "parkingNotes": "1 Mason Pond Pl, 77381 (approximate).",
+      "parkingNotes": "1 Mason Pond Pl, 77381.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park pond in Grogan's Mill.",
       "coverPhotoURL": null,
@@ -1616,7 +1519,7 @@
         "largemouthBass",
         "channelCatfish"
       ],
-      "parkingNotes": "9501 N Panther Creek Dr, 77381 (approximate).",
+      "parkingNotes": "9501 N Panther Creek Dr, 77381.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Panther Creek.",
       "coverPhotoURL": null,
@@ -1648,7 +1551,7 @@
         "bluegill",
         "largemouthBass"
       ],
-      "parkingNotes": "9204 Terramont Dr, 77382 (approximate).",
+      "parkingNotes": "9204 Terramont Dr, 77382.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Indian Springs.",
       "coverPhotoURL": null,
@@ -1680,7 +1583,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "187 N Tranquil Path, 77380 (approximate).",
+      "parkingNotes": "187 N Tranquil Path, 77380.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Grogan's Mill.",
       "coverPhotoURL": null,
@@ -1697,8 +1600,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000053",
       "name": "Pastoral Pond",
-      "latitude": 30.114,
-      "longitude": -95.4828,
+      "latitude": 30.1146,
+      "longitude": -95.48154,
       "manager": "The Woodlands Township (Grogan's Mill)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -1714,7 +1617,7 @@
         "bluegill",
         "crappie"
       ],
-      "parkingNotes": "105 Red Sable Dr, 77380 (approximate).",
+      "parkingNotes": "105 Red Sable Dr, 77380.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park pond in the Grogan's Point/Grogan's Mill area.",
       "coverPhotoURL": null,
@@ -1746,7 +1649,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "17 N Pentenwell Cir, 77382 (approximate).",
+      "parkingNotes": "17 N Pentenwell Cir, 77382.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Sterling Ridge.",
       "coverPhotoURL": null,
@@ -1763,8 +1666,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000055",
       "name": "Player Bend Pond",
-      "latitude": 30.1955,
-      "longitude": -95.5788,
+      "latitude": 30.19545,
+      "longitude": -95.57944,
       "manager": "The Woodlands Township (Sterling Ridge)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -1775,7 +1678,7 @@
       "bankFishing": true,
       "boatAccess": "none",
       "species": [],
-      "parkingNotes": "Player Bend Dr, 77382 (approximate).",
+      "parkingNotes": "Player Bend Dr, 77382.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Sterling Ridge.",
       "coverPhotoURL": null,
@@ -1792,8 +1695,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000056",
       "name": "Somerset Pond",
-      "latitude": 30.1826,
-      "longitude": -95.5191,
+      "latitude": 30.18257,
+      "longitude": -95.51976,
       "manager": "The Woodlands Township (Panther Creek)",
       "waterBodyType": "pond",
       "access": "publicLimited",
@@ -1804,7 +1707,7 @@
       "bankFishing": true,
       "boatAccess": "none",
       "species": [],
-      "parkingNotes": "27 Somerset Pond Pl, 77381 (approximate). Street access.",
+      "parkingNotes": "27 Somerset Pond Pl, 77381. Street access.",
       "restrictions": "Catch-and-release only. Golf-course side posted No Fishing.",
       "description": "Township pond in Panther Creek.",
       "coverPhotoURL": null,
@@ -1836,7 +1739,7 @@
         "channelCatfish",
         "largemouthBass"
       ],
-      "parkingNotes": "Alden Bridge/Sterling Ridge (approximate location).",
+      "parkingNotes": "Alden Bridge/Sterling Ridge.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond near Alden Bridge.",
       "coverPhotoURL": null,
@@ -1868,7 +1771,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "Tamarac Park, off Woodlands Pkwy (approximate). Two ponds.",
+      "parkingNotes": "Tamarac Park, off Woodlands Pkwy. Two ponds.",
       "restrictions": "Catch-and-release only.",
       "description": "Two Township park ponds at Tamarac Park.",
       "coverPhotoURL": null,
@@ -1900,7 +1803,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "13 Forest Steppes Ct, 77382 (approximate).",
+      "parkingNotes": "13 Forest Steppes Ct, 77382.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Sterling Ridge.",
       "coverPhotoURL": null,
@@ -1917,9 +1820,9 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000060",
       "name": "Venture Tech Pond",
-      "latitude": 30.165,
-      "longitude": -95.456,
-      "manager": "Corporate campus / Township (Grogan's Mill)",
+      "latitude": 30.18577,
+      "longitude": -95.48221,
+      "manager": "The Woodlands Township",
       "waterBodyType": "pond",
       "access": "publicLimited",
       "permitsRequired": [
@@ -1931,9 +1834,9 @@
       "species": [
         "largemouthBass"
       ],
-      "parkingNotes": "Huntsman campus, Grogan's Mill (approximate).",
-      "restrictions": "Catch-and-release only. Lower pond on a corporate campus; after-hours/weekend access.",
-      "description": "Pond on the Huntsman corporate campus in Grogan's Mill.",
+      "parkingNotes": "Venture Tech Park, in the Research Forest business area.",
+      "restrictions": "Catch-and-release only. Fish the lower pond with the pavilion; the upper pond is private.",
+      "description": "Venture Tech Park pond with a pavilion and fountain.",
       "coverPhotoURL": null,
       "shadeLevel": null,
       "kidFriendly": null,
@@ -1948,8 +1851,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000061",
       "name": "Wedgewood Pond",
-      "latitude": 30.1672,
-      "longitude": -95.4905,
+      "latitude": 30.16819,
+      "longitude": -95.49282,
       "manager": "The Woodlands Township (Grogan's Mill)",
       "waterBodyType": "pond",
       "access": "publicLimited",
@@ -1962,7 +1865,7 @@
       "species": [
         "largemouthBass"
       ],
-      "parkingNotes": "42 Wedgewood Forest Dr, 77381 (approximate). Street parking only.",
+      "parkingNotes": "42 Wedgewood Forest Dr, 77381. Street parking only.",
       "restrictions": "Catch-and-release only. Street parking only.",
       "description": "Township greenbelt pond in Grogan's Mill.",
       "coverPhotoURL": null,
@@ -1979,8 +1882,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000062",
       "name": "Timberloch Lake (Lake Covey)",
-      "latitude": 30.1585,
-      "longitude": -95.4531,
+      "latitude": 30.15803,
+      "longitude": -95.45116,
       "manager": "Corporate office grounds (Town Center/Grogan's Mill)",
       "waterBodyType": "lake",
       "access": "publicLimited",
@@ -2010,43 +1913,10 @@
       "sourceURL": "https://www.fishinginthewoodlands.com/timberloch-lake"
     },
     {
-      "id": "A1B2C3D4-0000-4000-A000-000000000063",
-      "name": "Cranebrook Park Pond",
-      "latitude": 30.1853,
-      "longitude": -95.5709,
-      "manager": "The Woodlands Township (Sterling Ridge)",
-      "waterBodyType": "pond",
-      "access": "publicOpen",
-      "permitsRequired": [
-        "tpwdFreshwater"
-      ],
-      "catchAndReleaseOnly": true,
-      "bankFishing": true,
-      "boatAccess": "none",
-      "species": [
-        "channelCatfish",
-        "bluegill",
-        "largemouthBass"
-      ],
-      "parkingNotes": "Sterling Ridge (approximate). Fishing docks.",
-      "restrictions": "Catch-and-release only.",
-      "description": "Township park pond with docks in Sterling Ridge.",
-      "coverPhotoURL": null,
-      "shadeLevel": null,
-      "kidFriendly": null,
-      "familyNotes": null,
-      "bathroomType": null,
-      "launchFee": null,
-      "bestSeasonMonths": null,
-      "lastStockedDate": null,
-      "usgsGaugeID": null,
-      "sourceURL": "https://www.woodlandsonline.com/cdps/cditem.cfm?nid=5625"
-    },
-    {
       "id": "A1B2C3D4-0000-4000-A000-000000000064",
       "name": "Kirkpatrick Glen Park Pond",
-      "latitude": 30.203,
-      "longitude": -95.5625,
+      "latitude": 30.20194,
+      "longitude": -95.56077,
       "manager": "The Woodlands Township (Sterling Ridge)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -2059,7 +1929,7 @@
       "species": [
         "largemouthBass"
       ],
-      "parkingNotes": "Sterling Ridge (approximate).",
+      "parkingNotes": "Sterling Ridge.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park pond in Sterling Ridge.",
       "coverPhotoURL": null,
@@ -2076,8 +1946,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000065",
       "name": "Camellia Pond Park",
-      "latitude": 30.1518,
-      "longitude": -95.5523,
+      "latitude": 30.1519,
+      "longitude": -95.55173,
       "manager": "The Woodlands Township (Creekside Park)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -2088,7 +1958,7 @@
       "bankFishing": true,
       "boatAccess": "none",
       "species": [],
-      "parkingNotes": "Camellia Park Cir, 77389 (approximate).",
+      "parkingNotes": "Camellia Park Cir, 77389.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park pond in Creekside Park.",
       "coverPhotoURL": null,
@@ -2105,8 +1975,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000066",
       "name": "Footbridge Way Pond Park",
-      "latitude": 30.1409,
-      "longitude": -95.5413,
+      "latitude": 30.14026,
+      "longitude": -95.54021,
       "manager": "The Woodlands Township (Creekside Park)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -2117,7 +1987,7 @@
       "bankFishing": true,
       "boatAccess": "none",
       "species": [],
-      "parkingNotes": "8655 Creekside Forest Dr (approximate).",
+      "parkingNotes": "8655 Creekside Forest Dr.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park pond in Creekside Park.",
       "coverPhotoURL": null,
@@ -2146,7 +2016,7 @@
       "bankFishing": true,
       "boatAccess": "none",
       "species": [],
-      "parkingNotes": "102 1/2 W Hullwood Dr, 77389 (approximate).",
+      "parkingNotes": "102 1/2 W Hullwood Dr, 77389.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park pond in Creekside Park.",
       "coverPhotoURL": null,
@@ -2175,7 +2045,7 @@
       "bankFishing": true,
       "boatAccess": "none",
       "species": [],
-      "parkingNotes": "Creekside Park (approximate).",
+      "parkingNotes": "Creekside Park.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park with two ponds in Creekside Park.",
       "coverPhotoURL": null,
@@ -2204,7 +2074,7 @@
       "bankFishing": true,
       "boatAccess": "none",
       "species": [],
-      "parkingNotes": "64 E Cresta Bend Pl, 77389 (approximate).",
+      "parkingNotes": "64 E Cresta Bend Pl, 77389.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park lake in Creekside Park.",
       "coverPhotoURL": null,
@@ -2254,8 +2124,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000071",
       "name": "Mitchell Lake",
-      "latitude": 30.145,
-      "longitude": -95.515,
+      "latitude": 30.14351,
+      "longitude": -95.50977,
       "manager": "The Woodlands Township (Spring Creek Greenway / Creekside Park)",
       "waterBodyType": "lake",
       "access": "publicLimited",
@@ -2270,8 +2140,8 @@
         "bluegill",
         "crappie"
       ],
-      "parkingNotes": "Kayak launch off Creekside Forest Dr, ~0.25 mi east of Gosling. Dirt road may be impassable after rain.",
-      "restrictions": "Catch-and-release only. Kayak/canoe only â€” swampy edges, no real bank fishing. Alligator and snake warnings posted.",
+      "parkingNotes": "Kayak launch off Creekside Forest Dr, about 0.25 mi west of Gosling (approximate pin). Dirt road may be impassable after rain.",
+      "restrictions": "Catch-and-release only. Kayak/canoe only, swampy edges, no real bank fishing. Alligator and snake warnings posted.",
       "description": "Spring Creek oxbow with a small kayak-launch dock. Wild setting; come prepared.",
       "coverPhotoURL": null,
       "shadeLevel": null,
@@ -2286,9 +2156,9 @@
     },
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000072",
-      "name": "The Cove (Lake Woodlands arm)",
-      "latitude": 30.176,
-      "longitude": -95.498,
+      "name": "The Cove Park (Lake Woodlands arm)",
+      "latitude": 30.16045,
+      "longitude": -95.48854,
       "manager": "The Woodlands Township (Lake Woodlands inlet)",
       "waterBodyType": "lake",
       "access": "publicOpen",
@@ -2320,8 +2190,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000073",
       "name": "Monarch Pond Park",
-      "latitude": 30.1465,
-      "longitude": -95.545,
+      "latitude": 30.13372,
+      "longitude": -95.57171,
       "manager": "The Woodlands Township (Creekside Park)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -2335,7 +2205,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "Neighborhood park in Creekside Park Village (approximate; verify on-device).",
+      "parkingNotes": "Neighborhood park in Creekside Park.",
       "restrictions": "Catch-and-release only.",
       "description": "Township neighborhood pond in Creekside Park.",
       "coverPhotoURL": null,
@@ -2352,8 +2222,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000074",
       "name": "Pondera Park Pond",
-      "latitude": 30.15,
-      "longitude": -95.5475,
+      "latitude": 30.14949,
+      "longitude": -95.55829,
       "manager": "The Woodlands Township (Creekside Park)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -2367,7 +2237,7 @@
         "largemouthBass",
         "crappie"
       ],
-      "parkingNotes": "Park with pavilion and playground; bankside fishing (approximate; verify on-device).",
+      "parkingNotes": "Park with pavilion and playground; bankside fishing.",
       "restrictions": "Catch-and-release only.",
       "description": "Family-friendly park pond in Creekside Park.",
       "coverPhotoURL": null,
@@ -2384,8 +2254,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000075",
       "name": "Wendtwoods Park Lake",
-      "latitude": 30.084,
-      "longitude": -95.524,
+      "latitude": 30.14104,
+      "longitude": -95.55898,
       "manager": "The Woodlands Township (Creekside Park)",
       "waterBodyType": "lake",
       "access": "publicOpen",
@@ -2400,7 +2270,7 @@
         "bluegill",
         "channelCatfish"
       ],
-      "parkingNotes": "Wendtwoods Park, Creekside Park Village (approx â€” verify on-device).",
+      "parkingNotes": "Wendtwoods Park, Creekside Park Village.",
       "restrictions": "Catch-and-release only.",
       "description": "Township neighborhood lake in southern Creekside Park.",
       "coverPhotoURL": null,
@@ -2417,8 +2287,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000076",
       "name": "Smooth Stream Park Pond",
-      "latitude": 30.085,
-      "longitude": -95.52,
+      "latitude": 30.14126,
+      "longitude": -95.57152,
       "manager": "The Woodlands Township (Creekside Park)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -2432,7 +2302,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "Smooth Stream Park, Creekside Park Village (approx).",
+      "parkingNotes": "Smooth Stream Park, Creekside Park Village.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Creekside Park.",
       "coverPhotoURL": null,
@@ -2449,8 +2319,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000077",
       "name": "Tupelo Park Pond",
-      "latitude": 30.092,
-      "longitude": -95.532,
+      "latitude": 30.14694,
+      "longitude": -95.5285,
       "manager": "The Woodlands Township (Creekside Park)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -2465,7 +2335,7 @@
         "bluegill",
         "channelCatfish"
       ],
-      "parkingNotes": "Tupelo Park, Creekside Park Village (approx).",
+      "parkingNotes": "Tupelo Park, Creekside Park Village.",
       "restrictions": "Catch-and-release only.",
       "description": "Township park pond with kayak/canoe access in Creekside Park.",
       "coverPhotoURL": null,
@@ -2482,8 +2352,8 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000078",
       "name": "Timarron Pond Park",
-      "latitude": 30.094,
-      "longitude": -95.527,
+      "latitude": 30.15657,
+      "longitude": -95.54939,
       "manager": "The Woodlands Township (Creekside Park)",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -2497,7 +2367,7 @@
         "largemouthBass",
         "bluegill"
       ],
-      "parkingNotes": "Timarron Pond Park, Creekside Park Village (approx).",
+      "parkingNotes": "Timarron Pond Park, Creekside Park Village.",
       "restrictions": "Catch-and-release only.",
       "description": "Township greenbelt pond in Creekside Park.",
       "coverPhotoURL": null,
@@ -2514,9 +2384,9 @@
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000079",
       "name": "Dennis Johnston Park Pond",
-      "latitude": 30.071,
-      "longitude": -95.395,
-      "manager": "Harris County Precinct 4 (TPWD Community Fishing Lake)",
+      "latitude": 30.09162,
+      "longitude": -95.41135,
+      "manager": "Harris County Parks (TPWD Community Fishing Lake)",
       "waterBodyType": "pond",
       "access": "publicOpen",
       "permitsRequired": [
@@ -2533,8 +2403,8 @@
         "bluegill"
       ],
       "parkingNotes": "709 Riley Fuzzel Rd. TPWD-stocked Community Fishing Lake. Kayak launch onto Spring Creek nearby.",
-      "restrictions": "TPWD CFL rules apply.",
-      "description": "Harris County Pct 4 park on Spring Creek with a stocked pond. Part of the TPWD Community Fishing Lakes program.",
+      "restrictions": "TPWD Community Fishing Lake rules: pole and line only, two poles per person. Trout: 5 per day, no minimum length.",
+      "description": "Harris County park on Spring Creek with a stocked pond. Part of the TPWD Community Fishing Lakes program. Rainbow trout, TPWD 2026-27 schedule (dates can change): Dec 29, Jan 27.",
       "coverPhotoURL": null,
       "shadeLevel": null,
       "kidFriendly": null,
@@ -2544,14 +2414,18 @@
       "bestSeasonMonths": null,
       "lastStockedDate": null,
       "usgsGaugeID": null,
-      "sourceURL": "https://hcp4.wordpress.com/parks/dennisjohnston/"
+      "sourceURL": "https://hcp4.wordpress.com/parks/dennisjohnston/",
+      "troutStocking": [
+        "2026-12-29",
+        "2027-01-27"
+      ]
     },
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000080",
       "name": "Hart Pundt Lake",
-      "latitude": 30.061,
-      "longitude": -95.402,
-      "manager": "Harris County Precinct 4 (TPWD Community Fishing Lake)",
+      "latitude": 30.08065,
+      "longitude": -95.37884,
+      "manager": "Harris County Parks (TPWD Community Fishing Lake)",
       "waterBodyType": "lake",
       "access": "publicOpen",
       "permitsRequired": [
@@ -2565,9 +2439,9 @@
         "bluegill",
         "channelCatfish"
       ],
-      "parkingNotes": "Inside Pundt Park (4129 Spring Creek Dr) â€” the named lake, distinct from the Spring Creek bank-access entry.",
-      "restrictions": "TPWD CFL rules apply.",
-      "description": "Named lake inside Pundt Park, regularly stocked by TPWD. Different from the Spring Creek bank access at the same park.",
+      "parkingNotes": "Inside Pundt Park, 4129 Spring Creek Dr. Short walk from the lot.",
+      "restrictions": "TPWD Community Fishing Lake rules: pole and line only, two poles per person. Trout: 5 per day, no minimum length.",
+      "description": "Pond inside Pundt Park, stocked by TPWD. Separate from the Spring Creek bank access at the same park. Rainbow trout, TPWD 2026-27 schedule (dates can change): Dec 29, Jan 26.",
       "coverPhotoURL": null,
       "shadeLevel": null,
       "kidFriendly": null,
@@ -2577,13 +2451,17 @@
       "bestSeasonMonths": null,
       "lastStockedDate": null,
       "usgsGaugeID": null,
-      "sourceURL": "https://tpwd.texas.gov/fishboat/fish/action/stock_bywater.php?WB_code=1351"
+      "sourceURL": "https://tpwd.texas.gov/fishboat/fish/action/stock_bywater.php?WB_code=1351",
+      "troutStocking": [
+        "2026-12-29",
+        "2027-01-26"
+      ]
     },
     {
       "id": "A1B2C3D4-0000-4000-A000-000000000081",
       "name": "Bluegill Pond (Spring Creek Greenway Nature Center)",
-      "latitude": 30.072,
-      "longitude": -95.396,
+      "latitude": 30.09545,
+      "longitude": -95.39782,
       "manager": "Montgomery County Precinct 3 / Spring Creek Greenway Nature Center",
       "waterBodyType": "pond",
       "access": "publicOpen",
@@ -2611,6 +2489,257 @@
       "lastStockedDate": null,
       "usgsGaugeID": null,
       "sourceURL": "https://www.woodlandsonline.com/npps/story.cfm?nppage=76198"
+    },
+    {
+      "id": "A1B2C3D4-0000-4000-A000-000000000082",
+      "name": "Burroughs Park Pond",
+      "latitude": 30.13647,
+      "longitude": -95.57579,
+      "manager": "Harris County Parks",
+      "waterBodyType": "pond",
+      "access": "publicOpen",
+      "permitsRequired": [
+        "tpwdFreshwater"
+      ],
+      "catchAndReleaseOnly": false,
+      "bankFishing": true,
+      "boatAccess": "none",
+      "species": [
+        "bluegill",
+        "channelCatfish",
+        "largemouthBass"
+      ],
+      "parkingNotes": "9738 Hufsmith Rd, Tomball.",
+      "restrictions": "TPWD Community Fishing Lake rules: pole and line only, two poles per person. Trout: 5 per day, no minimum length.",
+      "description": "Large park pond just west of Creekside Park, stocked by TPWD. Rainbow trout, TPWD 2026-27 schedule (dates can change): Dec 30, Jan 27.",
+      "coverPhotoURL": null,
+      "shadeLevel": null,
+      "kidFriendly": null,
+      "familyNotes": null,
+      "bathroomType": null,
+      "launchFee": null,
+      "bestSeasonMonths": null,
+      "lastStockedDate": null,
+      "usgsGaugeID": null,
+      "sourceURL": "https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml",
+      "troutStocking": [
+        "2026-12-30",
+        "2027-01-27"
+      ]
+    },
+    {
+      "id": "A1B2C3D4-0000-4000-A000-000000000083",
+      "name": "Kickerillo-Mischer Preserve (Marshall Lake)",
+      "latitude": 29.98745,
+      "longitude": -95.56552,
+      "manager": "Harris County Parks",
+      "waterBodyType": "pond",
+      "access": "publicOpen",
+      "permitsRequired": [
+        "tpwdFreshwater"
+      ],
+      "catchAndReleaseOnly": false,
+      "bankFishing": true,
+      "boatAccess": "none",
+      "species": [
+        "bluegill",
+        "channelCatfish",
+        "largemouthBass"
+      ],
+      "parkingNotes": "20215 Chasewood Park Dr, off Hwy 249.",
+      "restrictions": "TPWD Community Fishing Lake rules: pole and line only, two poles per person. Trout: 5 per day, no minimum length.",
+      "description": "Nature preserve lake with trails, stocked by TPWD. Rainbow trout, TPWD 2026-27 schedule (dates can change): Dec 29, Jan 27.",
+      "coverPhotoURL": null,
+      "shadeLevel": null,
+      "kidFriendly": null,
+      "familyNotes": null,
+      "bathroomType": null,
+      "launchFee": null,
+      "bestSeasonMonths": null,
+      "lastStockedDate": null,
+      "usgsGaugeID": null,
+      "sourceURL": "https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml",
+      "troutStocking": [
+        "2026-12-29",
+        "2027-01-27"
+      ]
+    },
+    {
+      "id": "A1B2C3D4-0000-4000-A000-000000000084",
+      "name": "Meyer Park Pond",
+      "latitude": 30.01162,
+      "longitude": -95.5179,
+      "manager": "Harris County Parks",
+      "waterBodyType": "pond",
+      "access": "publicOpen",
+      "permitsRequired": [
+        "tpwdFreshwater"
+      ],
+      "catchAndReleaseOnly": false,
+      "bankFishing": true,
+      "boatAccess": "none",
+      "species": [
+        "bluegill",
+        "channelCatfish",
+        "largemouthBass"
+      ],
+      "parkingNotes": "7700 Cypresswood Dr, Spring.",
+      "restrictions": "TPWD Community Fishing Lake rules: pole and line only, two poles per person. Trout: 5 per day, no minimum length.",
+      "description": "Pond on the northeast side of Meyer Park, stocked by TPWD. Rainbow trout, TPWD 2026-27 schedule (dates can change): Dec 29, Jan 26.",
+      "coverPhotoURL": null,
+      "shadeLevel": null,
+      "kidFriendly": null,
+      "familyNotes": null,
+      "bathroomType": null,
+      "launchFee": null,
+      "bestSeasonMonths": null,
+      "lastStockedDate": null,
+      "usgsGaugeID": null,
+      "sourceURL": "https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml",
+      "troutStocking": [
+        "2026-12-29",
+        "2027-01-26"
+      ]
+    },
+    {
+      "id": "A1B2C3D4-0000-4000-A000-000000000085",
+      "name": "Herman Little Park Pond",
+      "latitude": 30.039709,
+      "longitude": -95.41344,
+      "manager": "Timber Lane Utility District (TPWD Neighborhood Fishin')",
+      "waterBodyType": "pond",
+      "access": "publicOpen",
+      "permitsRequired": [
+        "tpwdFreshwater"
+      ],
+      "catchAndReleaseOnly": false,
+      "bankFishing": true,
+      "boatAccess": "none",
+      "species": [
+        "channelCatfish"
+      ],
+      "parkingNotes": "18660 Casper Dr, Spring.",
+      "restrictions": "TPWD Community Fishing Lake rules: pole and line only, two poles per person. Trout: 5 per day, no minimum length.",
+      "description": "Three-acre TPWD Neighborhood Fishin' pond, stocked all year. Rainbow trout, TPWD 2026-27 schedule (dates can change): Nov 24, Dec 11, Dec 22, Jan 8, Jan 22, Feb 5, Feb 19, Mar 5.",
+      "coverPhotoURL": null,
+      "shadeLevel": null,
+      "kidFriendly": null,
+      "familyNotes": null,
+      "bathroomType": null,
+      "launchFee": null,
+      "bestSeasonMonths": null,
+      "lastStockedDate": null,
+      "usgsGaugeID": null,
+      "sourceURL": "https://tpwd.texas.gov/fishboat/fish/programs/neighborhood-fishin/",
+      "troutStocking": [
+        "2026-11-24",
+        "2026-12-11",
+        "2026-12-22",
+        "2027-01-08",
+        "2027-01-22",
+        "2027-02-05",
+        "2027-02-19",
+        "2027-03-05"
+      ]
+    },
+    {
+      "id": "A1B2C3D4-0000-4000-A000-000000000086",
+      "name": "Beaver Pond (Cypress Creek Park)",
+      "latitude": 30.03897,
+      "longitude": -95.40215,
+      "manager": "Timber Lane Utility District",
+      "waterBodyType": "pond",
+      "access": "publicOpen",
+      "permitsRequired": [
+        "tpwdFreshwater"
+      ],
+      "catchAndReleaseOnly": false,
+      "bankFishing": true,
+      "boatAccess": "none",
+      "species": [
+        "channelCatfish"
+      ],
+      "parkingNotes": "Cypress Creek Park, off Naplechase Crest Dr, Spring. Walk in on the park trails.",
+      "restrictions": "TPWD Community Fishing Lake rules: pole and line only, two poles per person. Trout: 5 per day, no minimum length.",
+      "description": "Pond in Cypress Creek Park, stocked by TPWD. Rainbow trout, TPWD 2026-27 schedule (dates can change): Dec 17, Jan 14.",
+      "coverPhotoURL": null,
+      "shadeLevel": null,
+      "kidFriendly": null,
+      "familyNotes": null,
+      "bathroomType": null,
+      "launchFee": null,
+      "bestSeasonMonths": null,
+      "lastStockedDate": null,
+      "usgsGaugeID": null,
+      "sourceURL": "https://tpwd.texas.gov/fishboat/fish/action/stock_bywater.php?WB_code=1284",
+      "troutStocking": [
+        "2026-12-17",
+        "2027-01-14"
+      ]
+    },
+    {
+      "id": "A1B2C3D4-0000-4000-A000-000000000087",
+      "name": "Carl Barton Jr. Park Pond",
+      "latitude": 30.28723,
+      "longitude": -95.41724,
+      "manager": "City of Conroe",
+      "waterBodyType": "pond",
+      "access": "publicOpen",
+      "permitsRequired": [
+        "tpwdFreshwater"
+      ],
+      "catchAndReleaseOnly": false,
+      "bankFishing": true,
+      "boatAccess": "none",
+      "species": [],
+      "parkingNotes": "Carl Barton Jr. Park, 2500 S Loop 336 E, Conroe. Pond is beside the ball fields.",
+      "restrictions": "TPWD Community Fishing Lake rules: pole and line only, two poles per person. Trout: 5 per day, no minimum length.",
+      "description": "City park pond in Conroe, stocked by TPWD. Rainbow trout, TPWD 2026-27 schedule (dates can change): Jan 20.",
+      "coverPhotoURL": null,
+      "shadeLevel": null,
+      "kidFriendly": null,
+      "familyNotes": null,
+      "bathroomType": null,
+      "launchFee": null,
+      "bestSeasonMonths": null,
+      "lastStockedDate": null,
+      "usgsGaugeID": null,
+      "sourceURL": "https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml",
+      "troutStocking": [
+        "2027-01-20"
+      ]
+    },
+    {
+      "id": "A1B2C3D4-0000-4000-A000-000000000088",
+      "name": "Owen Park Pond",
+      "latitude": 30.29882,
+      "longitude": -95.51344,
+      "manager": "City of Conroe",
+      "waterBodyType": "pond",
+      "access": "publicOpen",
+      "permitsRequired": [
+        "tpwdFreshwater"
+      ],
+      "catchAndReleaseOnly": false,
+      "bankFishing": true,
+      "boatAccess": "none",
+      "species": [],
+      "parkingNotes": "Owen Park, southwest Conroe.",
+      "restrictions": "TPWD Community Fishing Lake rules: pole and line only, two poles per person. Trout: 5 per day, no minimum length.",
+      "description": "City park pond in Conroe, stocked by TPWD. Rainbow trout, TPWD 2026-27 schedule (dates can change): Jan 19.",
+      "coverPhotoURL": null,
+      "shadeLevel": null,
+      "kidFriendly": null,
+      "familyNotes": null,
+      "bathroomType": null,
+      "launchFee": null,
+      "bestSeasonMonths": null,
+      "lastStockedDate": null,
+      "usgsGaugeID": null,
+      "sourceURL": "https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml",
+      "troutStocking": [
+        "2027-01-19"
+      ]
     }
   ]
 }
