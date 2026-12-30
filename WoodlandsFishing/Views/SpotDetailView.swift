@@ -32,6 +32,7 @@ struct SpotDetailView: View {
             .padding(FG.space.lg)
             .padding(.bottom, FG.space.xxxl)
         }
+        .defaultScrollAnchor(ScreenshotMode.screen == "detail2" ? .bottom : .top)
         .background(Color.fgBone.ignoresSafeArea())
         .refreshable {
             weatherRefreshToken = UUID()

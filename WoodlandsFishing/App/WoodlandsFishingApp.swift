@@ -31,6 +31,9 @@ struct WoodlandsFishingApp: App {
                         if ScreenshotMode.screen == "detail" {
                             store.pendingDeepLinkedSpotID = store.spots.first { $0.name == "Lake Paloma" }?.id
                         }
+                        if ScreenshotMode.screen == "detail2" {
+                            store.pendingDeepLinkedSpotID = store.spots.first { $0.name == "Dennis Johnston Park Pond" }?.id
+                        }
                         if ScreenshotMode.screen == "trout" { store.pendingSeasonID = "trout" }
                     }
                     .onChange(of: locationManager.location) { _, newValue in

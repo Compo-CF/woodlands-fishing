@@ -52,7 +52,7 @@ jobs:
           xcrun simctl privacy "$UDID" grant location "$ID"
           xcrun simctl ui "$UDID" appearance ${{ matrix.task }}
           xcrun simctl launch "$UDID" "$ID" -shot map; sleep 20   # warm up map tiles
-          for s in map spots detail trout permits welcome tips; do
+          for s in map spots detail detail2 trout permits welcome tips; do
             xcrun simctl terminate "$UDID" "$ID" 2>/dev/null || true
             xcrun simctl launch "$UDID" "$ID" -shot $s
             sleep 3; xcrun simctl location "$UDID" set 30.1689,-95.4800
