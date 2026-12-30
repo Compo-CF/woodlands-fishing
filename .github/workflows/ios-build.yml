@@ -1,7 +1,7 @@
 name: iOS Build
 
-# Compiles, runs the unit tests, and saves real simulator screenshots of every main screen
-# (Debug-only `-shot` launch argument, see App/ScreenshotMode.swift).
+# Unit tests, plus real simulator screenshots of every main screen in light and dark
+# (Debug-only `-shot` launch argument, see App/ScreenshotMode.swift). The jobs run side by side.
 on:
   push:
     branches: [main, "v*"]
@@ -10,19 +10,21 @@ on:
   workflow_dispatch: {}
 
 jobs:
-  build:
-    name: Build, test, screenshots
+  ios:
+    name: ${{ matrix.task }}
     runs-on: macos-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [test, light, dark]
     steps:
       - uses: actions/checkout@v4
-      - name: Generate Xcode project
+      - name: Generate Xcode project and boot a 6.9 inch simulator
         run: |
           xcodebuild -version
           command -v xcodegen >/dev/null || brew install xcodegen
           xcodegen generate
-      - name: Pick a 6.9 inch simulator
-        run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "
           import json, sys
           d = json.load(sys.stdin)['devices']
@@ -30,31 +32,34 @@ jobs:
           print(sorted(c)[-1][2])")
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID"
-      - name: Build and test
+      - name: Build (and test)
         run: |
           set -o pipefail
+          ACTION=build; [ "${{ matrix.task }}" = test ] && ACTION=test
           xcodebuild -project WoodlandsFishing.xcodeproj -scheme WoodlandsFishing \
             -destination "id=$UDID" -configuration Debug -derivedDataPath dd \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO \
-            test | xcpretty
+            $ACTION | xcpretty
       - name: Screenshots
+        if: matrix.task != 'test'
         run: |
           ID=com.compofelice.WoodlandsFishing
           mkdir -p shots
+          xcrun simctl bootstatus "$UDID"
           xcrun simctl install "$UDID" dd/Build/Products/Debug-iphonesimulator/WoodlandsFishing.app
           xcrun simctl status_bar "$UDID" override --time 7:12 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           xcrun simctl privacy "$UDID" grant location "$ID"
           xcrun simctl location "$UDID" set 30.1689,-95.4800
-          for mode in light dark; do
-            xcrun simctl ui "$UDID" appearance $mode
-            for s in map spots detail trout permits welcome tips; do
-              xcrun simctl terminate "$UDID" "$ID" 2>/dev/null || true
-              xcrun simctl launch "$UDID" "$ID" -shot $s
-              sleep 14
-              xcrun simctl io "$UDID" screenshot "shots/$s-$mode.png"
-            done
+          xcrun simctl ui "$UDID" appearance ${{ matrix.task }}
+          xcrun simctl launch "$UDID" "$ID" -shot map; sleep 20   # warm up map tiles
+          for s in map spots detail trout permits welcome tips; do
+            xcrun simctl terminate "$UDID" "$ID" 2>/dev/null || true
+            xcrun simctl launch "$UDID" "$ID" -shot $s
+            sleep 12
+            xcrun simctl io "$UDID" screenshot "shots/$s-${{ matrix.task }}.png"
           done
       - uses: actions/upload-artifact@v4
+        if: matrix.task != 'test'
         with:
-          name: shots
+          name: shots-${{ matrix.task }}
           path: shots
